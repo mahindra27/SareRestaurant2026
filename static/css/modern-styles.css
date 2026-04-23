@@ -162,13 +162,69 @@ img {
 
 /* Mobile navigation - larger font for better visibility */
 @media (max-width: 991px) {
+    /* Make offcanvas full screen and centered */
+    .offcanvas-end {
+        width: 100% !important;
+        background: linear-gradient(135deg, rgba(128, 0, 0, 0.98), rgba(139, 0, 0, 0.98)) !important;
+        backdrop-filter: blur(20px);
+    }
+
+    .offcanvas-header {
+        background: rgba(0, 0, 0, 0.3) !important;
+        border-bottom: 2px solid var(--gold);
+        padding: 1.5rem !important;
+    }
+
+    .offcanvas-body {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .offcanvas-body .navbar-nav {
+        width: 100%;
+        max-width: 400px;
+        margin: 0 !important;
+        padding: 2rem 1rem;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 1rem !important;
+    }
+
+    .offcanvas-body .nav-item {
+        width: 100%;
+        text-align: center;
+    }
+
     .offcanvas-body .nav-link {
-        font-size: 1.4rem !important;
-        padding: 1rem 1.5rem !important;
+        font-size: 1.8rem !important;
+        padding: 1.5rem 2rem !important;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        border: 2px solid rgba(255, 215, 0, 0.3);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .offcanvas-body .nav-link:hover,
+    .offcanvas-body .nav-link.active {
+        background: rgba(255, 215, 0, 0.2);
+        border-color: var(--gold);
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
     }
 
     .offcanvas-body .nav-link i {
-        font-size: 1.3rem;
+        font-size: 1.6rem;
+    }
+
+    .offcanvas-body .nav-link::before {
+        display: none;
     }
 }
 
