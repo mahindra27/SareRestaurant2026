@@ -165,6 +165,7 @@ img {
     /* Make offcanvas full screen and centered */
     .offcanvas-end {
         width: 100% !important;
+        height: 100% !important;
         background: linear-gradient(135deg, rgba(128, 0, 0, 0.98), rgba(139, 0, 0, 0.98)) !important;
         backdrop-filter: blur(20px);
     }
@@ -176,18 +177,22 @@ img {
     }
 
     .offcanvas-body {
-        padding: 2rem 1rem !important;
-        overflow-y: auto !important;
-        background: linear-gradient(135deg, rgba(128, 0, 0, 0.98), rgba(139, 0, 0, 0.98));
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 2rem 1.5rem !important;
+        overflow: visible !important;
+        min-height: calc(100vh - 80px) !important;
     }
 
     .offcanvas-body .navbar-nav {
         width: 100%;
+        max-width: 500px;
         margin: 0 auto !important;
         padding: 0 !important;
         display: flex !important;
         flex-direction: column !important;
-        gap: 1.2rem !important;
+        gap: 1.5rem !important;
     }
 
     .offcanvas-body .nav-item {
@@ -196,8 +201,8 @@ img {
     }
 
     .offcanvas-body .nav-link {
-        font-size: 1.8rem !important;
-        padding: 1.5rem 2rem !important;
+        font-size: 1.6rem !important;
+        padding: 1.3rem 2rem !important;
         background: rgba(255, 255, 255, 0.1);
         border-radius: 15px;
         border: 2px solid rgba(255, 215, 0, 0.3);
@@ -206,6 +211,7 @@ img {
         align-items: center;
         justify-content: center;
         gap: 1rem;
+        width: 100%;
     }
 
     .offcanvas-body .nav-link:hover,
@@ -217,7 +223,7 @@ img {
     }
 
     .offcanvas-body .nav-link i {
-        font-size: 1.6rem;
+        font-size: 1.5rem;
     }
 
     .offcanvas-body .nav-link::before {
