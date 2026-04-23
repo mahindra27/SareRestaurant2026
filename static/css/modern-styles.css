@@ -157,6 +157,19 @@ img {
     padding: 0.5rem 1rem !important;
     transition: color var(--transition-base);
     color: var(--text-light) !important;
+    font-size: 1.1rem !important;
+}
+
+/* Mobile navigation - larger font for better visibility */
+@media (max-width: 991px) {
+    .offcanvas-body .nav-link {
+        font-size: 1.4rem !important;
+        padding: 1rem 1.5rem !important;
+    }
+
+    .offcanvas-body .nav-link i {
+        font-size: 1.3rem;
+    }
 }
 
 .nav-link::before {
