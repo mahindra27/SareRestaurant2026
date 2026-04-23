@@ -176,21 +176,18 @@ img {
     }
 
     .offcanvas-body {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 0 !important;
-        overflow: hidden !important;
+        padding: 2rem 1rem !important;
+        overflow-y: auto !important;
+        background: linear-gradient(135deg, rgba(128, 0, 0, 0.98), rgba(139, 0, 0, 0.98));
     }
 
     .offcanvas-body .navbar-nav {
         width: 100%;
-        max-width: 400px;
-        margin: 0 !important;
-        padding: 2rem 1rem;
+        margin: 0 auto !important;
+        padding: 0 !important;
         display: flex !important;
         flex-direction: column !important;
-        gap: 1rem !important;
+        gap: 1.2rem !important;
     }
 
     .offcanvas-body .nav-item {
