@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}500 - Server Error | Segambut Akka Curry House{% endblock %}
+
+{% block content %}
+<section class="error-section" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #fff3e0, #ffe0b2); text-align: center; padding: 4rem 2rem;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="error-content" data-animate>
+                    <h1 class="display-1 fw-bold" style="font-size: 8rem; color: var(--primary-color); text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">500</h1>
+                    <h2 class="mb-4">Something Went Wrong</h2>
+                    <p class="lead mb-4">Our kitchen (server) is experiencing technical difficulties. Don't worry, we're working on it!</p>
+                    <div class="mb-4">
+                        <i class="fas fa-tools fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    </div>
+                    <p class="mb-4">Please try again in a few moments.</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg btn-ripple">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                        <a href="https://wa.me/60166363775" class="btn btn-success btn-lg" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i>Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}404 - Page Not Found | Segambut Akka Curry House{% endblock %}
+
+{% block content %}
+<section class="error-section" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #fff3e0, #ffe0b2); text-align: center; padding: 4rem 2rem;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="error-content" data-animate>
+                    <h1 class="display-1 fw-bold" style="font-size: 8rem; color: var(--primary-color); text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">404</h1>
+                    <h2 class="mb-4">Oops! Page Not Found</h2>
+                    <p class="lead mb-4">The page you're looking for seems to have wandered off like the aroma of our freshly cooked curry.</p>
+                    <div class="mb-4">
+                        <i class="fas fa-utensils fa-3x mb-3" style="color: var(--primary-color);"></i>
+                    </div>
+                    <p class="mb-4">Let's get you back to something delicious!</p>
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg btn-ripple">
+                            <i class="fas fa-home me-2"></i>Go Home
+                        </a>
+                        <a href="{{ url_for('menu') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-utensils me-2"></i>View Menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

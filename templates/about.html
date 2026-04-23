@@ -1,0 +1,30 @@
+﻿{%extends "layout.html"%}
+{%block title%}About | Segambut Akka Curry House{%endblock%}
+{%block head%}
+<style>
+.about-section{background:linear-gradient(rgba(20,10,5,0.94),rgba(30,20,10,0.96)),url('{{ url_for('static', filename='images/spices2.jpg') }}') center/cover fixed;padding:4rem 0;min-height:100vh}
+.about-container{max-width:1000px;margin:auto;background:rgba(255,255,255,0.98);padding:3rem;border-radius:20px;box-shadow:0 10px 40px rgba(0,0,0,0.5);border:3px solid #FFD700;backdrop-filter:blur(10px)}
+.about-title{font-size:3rem;font-weight:900;color:#800000;margin-bottom:2rem;text-align:center;text-shadow:2px 2px 4px rgba(0,0,0,0.1)}
+.about-text{font-size:1.1rem;color:#2c2c2c;line-height:1.8;margin-bottom:1.5rem}
+.contact-section{background:linear-gradient(135deg,#FF9933,#E65100);padding:2rem;border-radius:15px;margin:2rem 0;color:white}
+.contact-info h3{color:#FFD700;font-size:1.8rem;margin-bottom:1.5rem;text-align:center}
+.contact-item{margin-bottom:1rem;display:flex;align-items:center;font-size:1.1rem;transition:transform 0.3s ease}
+.contact-item:hover{transform:translateX(10px)}
+.contact-item i{color:#FFD700;margin-right:15px;font-size:1.5rem;min-width:30px}
+.contact-item a{color:white;text-decoration:none}
+.contact-item a:hover{color:#FFD700}
+.map-container{margin-top:3rem;border-radius:15px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.5);border:3px solid #FFD700}
+.map-container iframe{width:100%;height:450px;border:0}
+.developer-section{margin-top:3rem;padding:2.5rem;background:linear-gradient(135deg,rgba(128,0,0,0.95),rgba(139,0,0,0.98));border-radius:15px;border:2px solid #FFD700;box-shadow:0 10px 35px rgba(0,0,0,0.6);backdrop-filter:blur(10px)}
+.dev-label{font-size:0.85rem;color:#FFE8CC;margin-bottom:0.8rem;text-transform:uppercase;letter-spacing:2px;font-weight:600}
+.dev-name{font-size:2.2rem;font-weight:900;color:#FFD700;margin-bottom:1.2rem;text-shadow:2px 2px 6px rgba(0,0,0,0.5)}
+.dev-bio{font-size:1.05rem;color:#FFF5E6;line-height:1.7;margin-bottom:1rem}
+.dev-note{font-size:0.95rem;color:#FFE8CC;margin-bottom:1.2rem;line-height:1.6}
+.dev-cta{font-size:0.9rem;color:#FFD700;font-weight:700;letter-spacing:1px}
+@media (max-width:768px){.about-container{padding:2rem 1.5rem}.about-title{font-size:2rem}.map-container iframe{height:350px}.developer-section{padding:2rem 1.5rem}.dev-name{font-size:1.8rem}}
+</style>
+{%endblock%}
+{%block content%}
+{%set active_page='about'%}
+<section class="about-section"><div class="container"><div class="about-container" data-animate><h1 class="about-title"><i class="fas fa-info-circle" style="color:#FF9933;"></i> About Us</h1><div class="about-text"><p><strong style="color:#800000;font-size:1.3rem;">Welcome to Segambut Akka Curry House!</strong></p><p>Since <strong>1975</strong>, we have been proudly serving authentic South Indian cuisine with love, tradition, and unwavering dedication. Our restaurant was founded by Akka herself, bringing generations-old recipes from her village in Tamil Nadu to the heart of Kuala Lumpur.</p><p>What started as a humble eatery has grown into a beloved community hub, where families gather to enjoy the rich flavors and warm hospitality that define our heritage. Every dish is prepared with the same care and authenticity that Akka instilled from day one.</p><p>We are famous for our <strong>traditional banana leaf rice</strong>, where meals are served the authentic way—on fresh banana leaves—enhancing both flavor and nutrition. Our curries, dosai, and beverages are crafted using time-honored techniques and the freshest ingredients.</p><p style="color:#800000;font-style:italic;font-size:1.2rem;text-align:center;margin-top:2rem;">"Food that comforts the soul" - Akka's Vision</p></div><div class="contact-section"><div class="contact-info"><h3><i class="fas fa-phone-alt"></i> Get In Touch</h3><div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur</span></div><div class="contact-item"><i class="fab fa-whatsapp"></i><a href="https://wa.me/60166363775" target="_blank">+60 16-636 3775</a></div><div class="contact-item"><i class="fas fa-phone"></i><span>+60 16-636 3775</span></div><div class="contact-item"><i class="fas fa-clock"></i><span>Open Daily: 7:00 AM - 10:00 PM</span></div></div></div><div class="map-container" data-animate><iframe src="https://www.google.com/maps?q=Jalan+Batu+Estate,+Kawasan+Perusahaan+Segambut,+51200+Kuala+Lumpur&output=embed" allowfullscreen="" loading="lazy"></iframe></div></div></div></section>
+{%endblock%}

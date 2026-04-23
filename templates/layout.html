@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>{% block title %}Segambut Akka Curry House{% endblock %}</title>
+
+    <!-- SEO Meta -->
+    <meta name="description" content="Segambut Akka Curry House serves authentic South Indian dishes with love and tradition. Visit us to experience rich flavors and a cozy ambiance." />
+    <meta name="keywords" content="South Indian Food, Curry House, Segambut, Restaurant, Food Gallery, Banana Leaf Rice" />
+    <meta name="author" content="Segambut Akka Team" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{% block og_title %}Segambut Akka Curry House - Authentic South Indian Cuisine{% endblock %}" />
+    <meta property="og:description" content="Celebrating 50 years of authentic banana-leaf rice & South Indian cuisine" />
+    <meta property="og:image" content="{{ url_for('static', filename='images/logo.jpg', _external=True) }}" />
+
+    <!-- Favicon -->
+    <link rel="preload" href="{{ url_for('static', filename='images/logo.jpg') }}" as="image" />
+    <link rel="icon" type="image/jpg" sizes="32x32" href="{{ url_for('static', filename='images/logo.jpg') }}" />
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo.jpg') }}" />
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+    <!-- AOS (Animate on Scroll) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link href="{{ url_for('static', filename='css/modern-styles.css') }}" rel="stylesheet" />
+
+    {% block head %}{% endblock %}
+
+    <style>
+        /* Critical inline styles for performance - Indian Theme */
+        :root {
+            --saffron: #FF9933;
+            --maroon: #800000;
+            --gold: #FFD700;
+            --light: #fff;
+            --navbar-height: 70px;
+        }
+
+        /* Prevent FOUC (Flash of Unstyled Content) */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--saffron), #E65100) !important;
+            border-bottom: 4px solid var(--gold);
+            height: var(--navbar-height);
+        }
+
+        main {
+            padding-top: var(--navbar-height);
+            min-height: calc(100vh - var(--navbar-height) - 50px);
+        }
+
+        /* Preloader - Auto-hide with CSS animation as fallback */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--saffron), var(--maroon));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: fadeOutPreloader 0.5s ease 1s forwards;
+        }
+
+        @keyframes fadeOutPreloader {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-spinner"></div>
+    </div>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-spinner"></div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom fixed-top" role="navigation" aria-label="Main navigation">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}" aria-label="Segambut Akka Curry House Home">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Segambut Akka Curry House Logo" width="42" height="42" loading="eager" />
+                    <span class="d-none d-md-inline">Segambut Akka Curry House</span>
+                    <span class="d-inline d-md-none">Akka Curry</span>
+                </a>
+
+                <button class="navbar-toggler border-0 shadow-none" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#offNav"
+                        aria-controls="offNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fas fa-bars fa-lg text-light"></i>
+                </button>
+
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="offNav" aria-labelledby="offNavLabel">
+                    <div class="offcanvas-header bg-dark text-white">
+                        <h5 id="offNavLabel" class="mb-0 fw-bold">Menu</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body p-lg-0">
+                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link {% if active_page == 'index' %}active{% endif %}" 
+                                   href="{{ url_for('index') }}" 
+                                   aria-current="{% if active_page == 'index' %}page{% else %}false{% endif %}">
+                                    <i class="fas fa-home me-2"></i>Home
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if active_page == 'menu' %}active{% endif %}" 
+                                   href="{{ url_for('menu') }}" 
+                                   aria-current="{% if active_page == 'menu' %}page{% else %}false{% endif %}">
+                                    <i class="fas fa-utensils me-2"></i>Menu
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if active_page == 'gallery' %}active{% endif %}" 
+                                   href="{{ url_for('gallery') }}" 
+                                   aria-current="{% if active_page == 'gallery' %}page{% else %}false{% endif %}">
+                                    <i class="fas fa-images me-2"></i>Gallery
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {% if active_page == 'about' %}active{% endif %}" 
+                                   href="{{ url_for('about') }}" 
+                                   aria-current="{% if active_page == 'about' %}page{% else %}false{% endif %}">
+                                    <i class="fas fa-info-circle me-2"></i>About
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer role="contentinfo" style="background: linear-gradient(135deg, #2c1810, #1a0d08); color: white; padding: 2rem 0 1rem; border-top: 4px solid #FFD700;">
+        <div class="container">
+            <div class="row">
+                <!-- Brand Section -->
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5 style="color: #FFD700; font-weight: 800; font-size: 1.3rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-utensils"></i> Segambut Akka
+                    </h5>
+                    <p style="color: #FFE8CC; margin-bottom: 0; font-size: 0.9rem;">Since 1975 | Authentic South Indian Cuisine</p>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h6 style="color: #FFD700; font-weight: 700; margin-bottom: 0.5rem; font-size: 1.1rem;">Contact</h6>
+                    <p style="margin-bottom: 0.3rem; font-size: 0.85rem;">
+                        <i class="fas fa-phone" style="color: #FF9933; width: 18px;"></i> +60 16-636 3775
+                    </p>
+                    <p style="margin-bottom: 0; font-size: 0.85rem;">
+                        <i class="fas fa-clock" style="color: #FF9933; width: 18px;"></i> Daily: 7 AM - 10 PM
+                    </p>
+                </div>
+
+                <!-- Social Section -->
+                <div class="col-md-4 text-md-end">
+                    <h6 style="color: #FFD700; font-weight: 700; margin-bottom: 0.5rem; font-size: 1.1rem;">Follow Us</h6>
+                    <div style="display: flex; gap: 10px; justify-content: flex-start;">
+                        <a href="https://wa.me/60166363775" target="_blank"
+                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #25D366, #128C7E); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
+                           onmouseover="this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.transform='translateY(0)'">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#"
+                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #1877F2, #0d5dbf); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
+                           onmouseover="this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.transform='translateY(0)'">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#"
+                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #E4405F, #C13584); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
+                           onmouseover="this.style.transform='translateY(-3px)'"
+                           onmouseout="this.style.transform='translateY(0)'">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div style="height: 1px; background: linear-gradient(to right, transparent, #FFD700, transparent); margin: 1rem 0 0.75rem;"></div>
+
+            <!-- Copyright -->
+            <div style="text-align: center;">
+                <p style="margin: 0; color: #FFE8CC; font-size: 0.85rem;">
+                    &copy; 2024 <strong style="color: #FFD700;">Segambut Akka Curry House</strong> | <span style="color: #FF9933;">Made with ❤️</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/60166363775" class="whatsapp-float" title="Chat with us on WhatsApp" target="_blank" 
+       rel="noopener noreferrer" aria-label="WhatsApp us">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap Bundle JS (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+    <!-- AOS JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 50
+        });
+
+        // Hide preloader when page loads (backup to CSS animation)
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            if (preloader) {
+                preloader.style.display = 'none';
+            }
+        });
+
+        // Service Worker for PWA support (optional)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/js/sw.js').catch(function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        // Navbar color change on scroll
+        const navbar = document.querySelector('.navbar-custom');
+        if (navbar) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 80) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+    </script>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
