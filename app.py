@@ -2,8 +2,14 @@ from flask import Flask, render_template
 from flask_talisman import Talisman
 import secrets
 import os
+from datetime import datetime
 
 app = Flask(__name__)
+
+# Make current year available to all templates
+@app.context_processor
+def inject_current_year():
+    return {'current_year': datetime.now().year}
 
 # Security Configuration
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
