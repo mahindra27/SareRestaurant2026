@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, Response, render_template, request, url_for
 from flask_talisman import Talisman
 import secrets
 import os
@@ -80,11 +80,12 @@ def add_security_headers(response):
     response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
     return response
 
-# Cache control for static assets
+# Cache control for static assets (images, CSS, JS) - 7 days.
+# The old check looked for 'static' in the Content-Type header, which never matched.
 @app.after_request
 def add_cache_headers(response):
-    if 'static' in response.headers.get('Content-Type', ''):
-        response.headers['Cache-Control'] = 'public, max-age=31536000'
+    if request.path.startswith('/static/') and response.status_code == 200:
+        response.headers['Cache-Control'] = 'public, max-age=604800'
     return response
 
 @app.route('/')
@@ -106,6 +107,20 @@ def gallery():
 @app.route('/about')
 def about():
     return render_template('about.html')
+
+# SEO: tell search engines what to index
+@app.route('/robots.txt')
+def robots_txt():
+    body = "User-agent: *\nAllow: /\nSitemap: " + url_for('sitemap_xml', _external=True) + "\n"
+    return Response(body, mimetype='text/plain')
+
+@app.route('/sitemap.xml')
+def sitemap_xml():
+    pages = [url_for(endpoint, _external=True) for endpoint in ('index', 'menu', 'gallery', 'about')]
+    urls = ''.join('  <url><loc>' + page + '</loc></url>\n' for page in pages)
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+    return Response(xml, mimetype='application/xml')
 
 # Error handlers
 @app.errorhandler(404)

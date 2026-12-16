@@ -1,25 +1,10 @@
-import sys
 import os
+import sys
 
-# Add parent directory to Python path so we can import app
+# Add the project root to the Python path so we can import app.py
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from app import app
-from http.server import BaseHTTPRequestHandler
-
-class handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.send_header('Content-type', 'text/html')
-        self.end_headers()
-
-        # Use Flask's test client to get the response
-        with app.test_client() as client:
-            response = client.get(self.path)
-            self.wfile.write(response.data)
-
-    def do_POST(self):
-        self.do_GET()
-
-    def log_message(self, format, *args):
-        pass  # Suppress logging
+# Vercel's Python runtime serves a WSGI app named `app` directly.
+# This keeps Flask's real status codes (404/500) and content types
+# (text/css, image/jpeg, ...) and the security headers from app.py.
+from app import app  # noqa: E402,F401

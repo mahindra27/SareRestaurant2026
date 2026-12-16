@@ -1,645 +1,406 @@
 {% extends "layout.html" %}
+{% set active_page = 'index' %}
 
 {% block title %}Home | Segambut Akka Curry House - Authentic South Indian Cuisine Since 1975{% endblock %}
 
 {% block head %}
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/web/spices1.jpg') }}" fetchpriority="high" />
 <style>
-    /* Hero Section with Video/Animation */
-    .hero-section {
-        position: relative;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)),
-                    url('{{ url_for('static', filename='images/spices1.jpg') }}') center/cover no-repeat fixed;
-        color: white;
-        overflow: hidden;
+    /* ---------------- Hero ---------------- */
+    .home-hero {
+        position: relative; isolation: isolate; overflow: hidden; color: #fff;
+        margin-top: calc(-1 * var(--ak-nav-h));
+        padding: calc(var(--ak-nav-h) + clamp(3rem, 8vw, 6rem)) 0 clamp(8rem, 14vw, 10rem);
+        min-height: 100svh; display: flex; align-items: center;
+        background: var(--ak-maroon-deep);
+    }
+    .home-hero__bg {
+        position: absolute; inset: 0; z-index: -2;
+        background: url('{{ url_for('static', filename='images/web/spices1.jpg') }}') center/cover no-repeat;
+        animation: heroZoom 18s ease-out both;
+    }
+    @keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .home-hero::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background:
+            radial-gradient(ellipse at 80% 40%, rgba(232, 111, 36, 0.25), transparent 55%),
+            linear-gradient(100deg, rgba(34, 6, 11, 0.92) 0%, rgba(59, 10, 19, 0.78) 50%, rgba(59, 10, 19, 0.45) 100%);
+    }
+    .home-hero__grid { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 3rem; }
+    .home-hero__badge {
+        display: inline-flex; align-items: center; gap: 0.6rem;
+        padding: 0.45rem 1rem 0.45rem 0.5rem; border-radius: 999px;
+        background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+        -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+        font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem;
+    }
+    .home-hero__badge b { background: var(--ak-turmeric); color: #2A1208; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.75rem; letter-spacing: 0.06em; }
+    .home-hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); font-weight: 800; line-height: 1.02; margin: 0 0 1.25rem; }
+    .home-hero h1 em { display: block; font-style: italic; font-weight: 700; color: var(--ak-turmeric); }
+    .home-hero__sub { font-size: clamp(1.05rem, 1.8vw, 1.3rem); color: rgba(255, 255, 255, 0.85); max-width: 560px; margin-bottom: 2rem; }
+    .home-hero__meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2rem; font-size: 0.92rem; color: rgba(255, 255, 255, 0.78); }
+    .home-hero__meta i { color: var(--ak-turmeric); margin-right: 0.4rem; }
+
+    .home-hero > .ak-container > .home-hero__grid > div:first-child > * { animation: heroUp 0.9s var(--ak-ease) both; }
+    .home-hero__badge { animation-delay: 0.1s !important; }
+    .home-hero h1 { animation-delay: 0.2s !important; }
+    .home-hero__sub { animation-delay: 0.35s !important; }
+    .home-hero .ak-btn-row { animation-delay: 0.5s !important; }
+    .home-hero__meta { animation-delay: 0.65s !important; }
+    @keyframes heroUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+    /* Rotating seal with the logo */
+    .home-seal { position: relative; width: min(340px, 100%); aspect-ratio: 1; margin-left: auto; animation: heroUp 1s 0.4s var(--ak-ease) both; }
+    .home-seal svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 40s linear infinite; }
+    .home-seal text { fill: var(--ak-turmeric); font-family: var(--ak-font-body); font-size: 12.5px; font-weight: 700; letter-spacing: 3px; }
+    .home-seal img {
+        position: absolute; inset: 21%; width: 58%; height: 58%; object-fit: contain; border-radius: 50%;
+        padding: 4%; background: #FFCC00;
+        border: 4px solid var(--ak-turmeric); box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.6);
+    }
+    .home-seal::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1px dashed rgba(244, 169, 27, 0.45); }
+    @keyframes sealSpin { to { transform: rotate(360deg); } }
+
+    .home-hero__scroll { position: absolute; left: 50%; bottom: 5.5rem; transform: translateX(-50%); color: rgba(255, 255, 255, 0.7); font-size: 1.2rem; animation: nudge 2s infinite; }
+    @keyframes nudge { 50% { transform: translate(-50%, 8px); } }
+
+    @media (max-width: 991px) {
+        .home-hero { text-align: center; min-height: auto; }
+        .home-hero__grid { grid-template-columns: 1fr; gap: 0; }
+        .home-hero__copy { order: 2; }
+        .home-seal { order: 1; width: 170px; margin: 0 auto 1.5rem; }
+        .home-hero__sub { margin-inline: auto; }
+        .home-hero .ak-btn-row, .home-hero__meta { justify-content: center; }
+        .home-hero__scroll { display: none; }
     }
 
-    .hero-section::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 100px;
-        background: linear-gradient(to top, white, transparent);
+    /* ---------------- Stats (overlapping card) ---------------- */
+    .home-stats { position: relative; z-index: 2; margin-top: -5.5rem; }
+    .home-stats__card {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        background: #fff; border-radius: var(--ak-radius); box-shadow: var(--ak-shadow-lg);
+        border: 1px solid var(--ak-line); overflow: hidden;
+    }
+    .home-stat { padding: clamp(1.5rem, 3vw, 2.25rem) 1rem; text-align: center; }
+    .home-stat + .home-stat { border-left: 1px solid var(--ak-line); }
+    .home-stat__num { font-family: var(--ak-font-display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1; color: var(--ak-maroon); }
+    .home-stat__label { margin-top: 0.5rem; font-size: 0.88rem; font-weight: 600; color: var(--ak-muted); }
+    @media (max-width: 767px) {
+        .home-stats__card { grid-template-columns: repeat(2, 1fr); }
+        .home-stat:nth-child(3) { border-left: 0; }
+        .home-stat:nth-child(n+3) { border-top: 1px solid var(--ak-line); }
     }
 
-    .hero-content {
-        position: relative;
-        z-index: 2;
-        text-align: center;
-        padding: 2rem;
+    /* ---------------- Story ---------------- */
+    .home-story__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .home-story__media { position: relative; }
+    .home-story__media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; box-shadow: var(--ak-shadow-lg); display: block; }
+    .home-story__media::before {
+        content: ""; position: absolute; inset: -18px 18px 18px -18px; z-index: -1;
+        border-radius: 32px; background: repeating-linear-gradient(45deg, rgba(232, 111, 36, 0.18) 0 2px, transparent 2px 12px);
+    }
+    .home-story__stamp {
+        position: absolute; right: -14px; bottom: 28px;
+        background: var(--ak-maroon); color: #fff; border-radius: 20px; padding: 1rem 1.25rem;
+        box-shadow: var(--ak-shadow-lg); text-align: center;
+    }
+    .home-story__stamp strong { display: block; font-family: var(--ak-font-display); font-size: 2rem; line-height: 1; color: var(--ak-turmeric); }
+    .home-story__stamp span { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .home-story blockquote {
+        margin: 1.75rem 0 2rem; padding: 1.1rem 1.4rem; border-left: 4px solid var(--ak-turmeric);
+        background: var(--ak-sand); border-radius: 0 16px 16px 0;
+        font-family: var(--ak-font-display); font-style: italic; font-size: 1.3rem; color: var(--ak-maroon-deep);
+    }
+    .home-story blockquote cite { display: block; margin-top: 0.4rem; font-family: var(--ak-font-body); font-style: normal; font-size: 0.85rem; color: var(--ak-muted); }
+    @media (max-width: 991px) {
+        .home-story__grid { grid-template-columns: 1fr; }
+        .home-story__media { max-width: 520px; margin-inline: auto; }
+        .home-story__media img { aspect-ratio: 4 / 3.4; }
+        .home-story__stamp { right: 12px; }
     }
 
-    .hero-logo {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        margin: 0 auto 2rem;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-        animation: float 3s ease-in-out infinite;
-        border: 5px solid var(--accent-color);
+    /* ---------------- Marquee of dishes ---------------- */
+    .home-marquee { overflow: hidden; padding: 0.5rem 0 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .home-marquee__track { display: flex; gap: 1rem; width: max-content; animation: marquee 55s linear infinite; }
+    .home-marquee:hover .home-marquee__track { animation-play-state: paused; }
+    .home-marquee__item { flex: 0 0 auto; width: clamp(180px, 22vw, 260px); aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: var(--ak-shadow); }
+    .home-marquee__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ak-ease); }
+    .home-marquee__item:hover img { transform: scale(1.08); }
+    @keyframes marquee { to { transform: translateX(calc(-50% - 0.5rem)); } }
+
+    /* ---------------- Why us (bento) ---------------- */
+    .home-why { background: var(--ak-sand); }
+    .home-bento { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: auto auto; gap: 1.25rem; margin-top: 3rem; }
+    .home-card {
+        position: relative; background: #fff; border-radius: var(--ak-radius); padding: 2rem;
+        border: 1px solid var(--ak-line); box-shadow: var(--ak-shadow);
+        transition: transform 0.35s var(--ak-ease), box-shadow 0.35s;
+    }
+    .home-card:hover { transform: translateY(-6px); box-shadow: var(--ak-shadow-lg); }
+    .home-card__icon {
+        width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 1.25rem;
+        font-size: 1.4rem; color: #fff; background: linear-gradient(135deg, var(--ak-saffron), var(--ak-maroon));
+    }
+    .home-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--ak-maroon-deep); margin-bottom: 0.5rem; }
+    .home-card p { color: var(--ak-muted); margin: 0; }
+    .home-card--feature {
+        grid-row: span 2; color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+        min-height: 420px; overflow: hidden; isolation: isolate; border: 0;
+        background: url('{{ url_for('static', filename='images/web/spices2.jpg') }}') center/cover;
+    }
+    .home-card--feature::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(59, 10, 19, 0.1) 20%, rgba(34, 6, 11, 0.92)); }
+    .home-card--feature h3 { color: #fff; font-size: clamp(1.7rem, 3vw, 2.2rem); }
+    .home-card--feature p { color: rgba(255, 255, 255, 0.82); }
+    .home-card--feature .home-card__icon { background: var(--ak-turmeric); color: #2A1208; }
+    @media (max-width: 991px) {
+        .home-bento { grid-template-columns: 1fr 1fr; }
+        .home-card--feature { grid-column: span 2; grid-row: auto; min-height: 320px; }
+    }
+    @media (max-width: 575px) {
+        .home-bento { grid-template-columns: 1fr; }
+        .home-card--feature { grid-column: auto; }
+        .home-card { padding: 1.5rem; }
     }
 
-    @keyframes float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
+    /* ---------------- Timeline ---------------- */
+    .home-journey { background: var(--ak-maroon-deep); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+    .home-journey::before {
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.08;
+        background: url('{{ url_for('static', filename='images/web/spices2.jpg') }}') center/cover;
+    }
+    .home-journey .ak-h2 { color: #fff; }
+    .home-journey .ak-h2 em { color: var(--ak-turmeric); }
+    .home-journey .ak-lead { color: rgba(255, 255, 255, 0.7); }
+    .home-timeline { list-style: none; padding: 0; margin: 3.5rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+    .home-timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: linear-gradient(90deg, var(--ak-turmeric), var(--ak-saffron), rgba(232, 111, 36, 0.2)); }
+    .home-timeline li { position: relative; padding-top: 2.5rem; }
+    .home-timeline li::before {
+        content: ""; position: absolute; top: 2px; left: 0; width: 20px; height: 20px; border-radius: 50%;
+        background: var(--ak-turmeric); box-shadow: 0 0 0 6px rgba(244, 169, 27, 0.2);
+    }
+    .home-timeline__card {
+        height: 100%; padding: 1.5rem; border-radius: var(--ak-radius-sm);
+        background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: background-color 0.3s, border-color 0.3s, transform 0.3s var(--ak-ease);
+    }
+    .home-timeline__card:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(244, 169, 27, 0.5); transform: translateY(-4px); }
+    .home-timeline__year { font-family: var(--ak-font-display); font-size: 2.2rem; font-weight: 800; line-height: 1; color: var(--ak-turmeric); margin-bottom: 0.75rem; }
+    .home-timeline h3 { font-family: var(--ak-font-body); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .home-timeline p { color: rgba(255, 255, 255, 0.72); margin: 0; font-size: 0.95rem; }
+    @media (max-width: 991px) {
+        .home-timeline { grid-template-columns: 1fr; gap: 1rem; padding-left: 2.25rem; }
+        .home-timeline::before { left: 9px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: linear-gradient(180deg, var(--ak-turmeric), var(--ak-saffron), rgba(232, 111, 36, 0.2)); }
+        .home-timeline li { padding-top: 0; }
+        .home-timeline li::before { left: -2.25rem; top: 1.6rem; }
     }
 
-    .hero-title {
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: 900;
-        margin-bottom: 1rem;
-        text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.7);
-        animation: fadeInUp 1s ease;
+    /* ---------------- CTA ---------------- */
+    .home-cta__card {
+        position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; color: #fff;
+        padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 6vw, 4rem); text-align: center;
+        background: url('{{ url_for('static', filename='images/web/bananaLeaf.jpg') }}') center/cover;
+        box-shadow: var(--ak-shadow-lg);
     }
-
-    .hero-subtitle {
-        font-size: clamp(1.2rem, 3vw, 2rem);
-        margin-bottom: 2rem;
-        opacity: 0.95;
-        animation: fadeInUp 1s ease 0.2s both;
-    }
-
-    .hero-cta {
-        animation: fadeInUp 1s ease 0.4s both;
-    }
-
-    .hero-cta .btn {
-        margin: 0.5rem;
-        padding: 1rem 2.5rem;
-        font-size: 1.2rem;
-    }
-
-    .scroll-indicator {
-        position: absolute;
-        bottom: 30px;
-        left: 50%;
-        transform: translateX(-50%);
-        animation: bounce 2s infinite;
-        color: white;
-        font-size: 2rem;
-        z-index: 3;
-    }
-
-    @keyframes bounce {
-        0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
-        40% { transform: translateX(-50%) translateY(-20px); }
-        60% { transform: translateX(-50%) translateY(-10px); }
-    }
-
-    /* About Section - Theme background with image */
-    .about-section {
-        padding: 6rem 0;
-        background: linear-gradient(rgba(255, 153, 51, 0.15), rgba(255, 102, 0, 0.15)),
-                    url('{{ url_for('static', filename='images/spices2.jpg') }}') center/cover fixed;
-        position: relative;
-    }
-
-    .about-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(135deg, rgba(255, 235, 230, 0.92), rgba(255, 245, 230, 0.88));
-        z-index: 0;
-    }
-
-    .about-section > .container {
-        position: relative;
-        z-index: 1;
-    }
-
-    .about-image {
-        border-radius: 20px;
-        box-shadow: 0 20px 60px rgba(139, 0, 0, 0.2);
-        transition: transform 0.5s ease;
-        border: 4px solid #FFD700;
-    }
-
-    .about-image:hover {
-        transform: scale(1.05) rotate(-2deg);
-    }
-
-    .about-section h2 {
-        color: #800000;
-    }
-
-    .about-section .lead {
-        color: #2c2c2c;
-        font-size: 1.3rem;
-    }
-
-    .about-section p {
-        color: #666;
-        font-size: 1.1rem;
-    }
-
-    .about-section .btn-primary {
-        background: linear-gradient(135deg, #FF9933, #E65100);
-        border: none;
-        color: white;
-        box-shadow: 0 6px 20px rgba(255, 153, 51, 0.4);
-    }
-
-    .about-section .btn-primary:hover {
-        background: linear-gradient(135deg, #E65100, #C04000);
-        transform: translateY(-3px);
-        box-shadow: 0 8px 30px rgba(230, 81, 0, 0.6);
-    }
-
-    /* Stats Section - Darker background */
-    .stats-section {
-        padding: 4rem 0;
-        background: linear-gradient(135deg, #8B0000, #800000);
-        color: white;
-        box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
-
-    .stat-card {
-        text-align: center;
-        padding: 2rem;
-        transition: transform 0.3s ease;
-    }
-
-    .stat-card:hover {
-        transform: translateY(-10px);
-    }
-
-    .stat-number {
-        font-size: 4rem;
-        font-weight: 900;
-        line-height: 1;
-        margin-bottom: 0.5rem;
-        color: #FFD700;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    }
-
-    .stat-label {
-        font-size: 1.2rem;
-        opacity: 0.95;
-        color: #FFE8CC;
-    }
-
-    /* Timeline Section - Better balanced design */
-    .timeline-section {
-        padding: 6rem 0;
-        background: linear-gradient(135deg, rgba(139, 0, 0, 0.85), rgba(128, 0, 0, 0.9)),
-                    url('{{ url_for('static', filename='images/spices2.jpg') }}') center/cover fixed;
-        color: white;
-    }
-
-    .timeline {
-        position: relative;
-        max-width: 1200px;
-        margin: 0 auto;
-    }
-
-    .timeline::before {
-        content: '';
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 4px;
-        height: 100%;
-        background: linear-gradient(180deg, #FFD700, #FF9933);
-        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-    }
-
-    .timeline-item {
-        position: relative;
-        width: 50%;
-        padding: 2rem;
-        box-sizing: border-box;
-    }
-
-    .timeline-item:nth-child(odd) {
-        left: 0;
-        padding-right: 4rem;
-    }
-
-    .timeline-item:nth-child(even) {
-        left: 50%;
-        padding-left: 4rem;
-    }
-
-    .timeline-content {
-        background: rgba(255, 255, 255, 0.25);
-        padding: 2rem;
-        border-radius: 16px;
-        backdrop-filter: blur(10px);
-        transition: all 0.3s ease;
-        border: 2px solid rgba(255, 215, 0, 0.5);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
-
-    .timeline-content:hover {
-        transform: scale(1.05);
-        background: rgba(255, 255, 255, 0.35);
-        box-shadow: 0 12px 40px rgba(255, 215, 0, 0.4);
-        border-color: #FFD700;
-    }
-
-    .timeline-year {
-        font-size: 2.5rem;
-        font-weight: 900;
-        color: #FFD700;
-        margin-bottom: 1rem;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    .timeline-content h3 {
-        color: #FFE8CC;
-        font-weight: 700;
-    }
-
-    .timeline-content p {
-        color: #FFFFFF;
-        opacity: 0.95;
-        font-size: 1.05rem;
-    }
-
-    .timeline-dot {
-        position: absolute;
-        top: 2rem;
-        width: 20px;
-        height: 20px;
-        background: #FFD700;
-        border: 4px solid white;
-        border-radius: 50%;
-        box-shadow: 0 0 0 4px #FFD700, 0 0 20px rgba(255, 215, 0, 0.8);
-        animation: pulse-dot 2s infinite;
-    }
-
-    @keyframes pulse-dot {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.2); }
-    }
-
-    .timeline-item:nth-child(odd) .timeline-dot {
-        right: -10px;
-    }
-
-    .timeline-item:nth-child(even) .timeline-dot {
-        left: -10px;
-    }
-
-    /* Specialties Section - Professional with theme colors */
-    .specialties-section {
-        padding: 6rem 0;
-        background: linear-gradient(135deg, #FFEBE6, #FFD6CC);
-    }
-
-    .specialties-section h2 {
-        color: #800000;
-    }
-
-    .specialty-card {
-        background: white;
-        border-radius: 20px;
-        padding: 2.5rem;
-        text-align: center;
-        box-shadow: 0 10px 30px rgba(139, 0, 0, 0.15);
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        height: 100%;
-        border: 3px solid transparent;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .specialty-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 5px;
-        background: linear-gradient(90deg, #FF9933, #FFD700, #FF9933);
-        transform: scaleX(0);
-        transition: transform 0.4s ease;
-    }
-
-    .specialty-card:hover {
-        transform: translateY(-20px) scale(1.02);
-        box-shadow: 0 25px 60px rgba(139, 0, 0, 0.3);
-        border-color: #FFD700;
-    }
-
-    .specialty-card:hover::before {
-        transform: scaleX(1);
-    }
-
-    .specialty-icon {
-        font-size: 4rem;
-        background: linear-gradient(135deg, #FF9933, #E65100);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        margin-bottom: 1.5rem;
-        transition: transform 0.4s ease;
-    }
-
-    .specialty-card:hover .specialty-icon {
-        transform: scale(1.2) rotate(5deg);
-    }
-
-    .specialty-title {
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 1rem;
-        color: #800000;
-    }
-
-    .specialty-card p {
-        color: #666;
-        font-size: 1.05rem;
-        line-height: 1.6;
-    }
-
-    /* CTA Section - Darker richer tone */
-    .cta-section {
-        padding: 6rem 0;
-        background: linear-gradient(135deg, #8B0000, #5D0000);
-        color: white;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .cta-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url('{{ url_for('static', filename='images/spices1.jpg') }}') center/cover fixed;
-        opacity: 0.15;
-        z-index: 0;
-    }
-
-    .cta-section > * {
-        position: relative;
-        z-index: 1;
-    }
-
-    .cta-title {
-        font-size: 3rem;
-        font-weight: 900;
-        margin-bottom: 1.5rem;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    }
-
-    .cta-subtitle {
-        font-size: 1.5rem;
-        margin-bottom: 3rem;
-        opacity: 0.95;
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-        .timeline::before {
-            left: 30px;
-        }
-
-        .timeline-item,
-        .timeline-item:nth-child(odd),
-        .timeline-item:nth-child(even) {
-            width: 100%;
-            left: 0;
-            padding-left: 80px;
-            padding-right: 1rem;
-        }
-
-        .timeline-dot,
-        .timeline-item:nth-child(odd) .timeline-dot,
-        .timeline-item:nth-child(even) .timeline-dot {
-            left: 20px;
-            right: auto;
-        }
-
-        .hero-logo {
-            width: 120px;
-            height: 120px;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-        }
-    }
+    .home-cta__card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, rgba(122, 20, 38, 0.92), rgba(34, 6, 11, 0.88)); }
+    .home-cta__card h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; }
+    .home-cta__card h2 em { color: var(--ak-turmeric); }
+    .home-cta__card p { color: rgba(255, 255, 255, 0.82); font-size: 1.1rem; max-width: 520px; margin: 0 auto 2rem; }
+    .home-cta__card .ak-btn-row { justify-content: center; }
 </style>
 {% endblock %}
 
 {% block content %}
-{% set active_page = 'index' %}
 
-<!-- Hero Section -->
-<section class="hero-section">
-    <div class="hero-content container">
-        <img src="{{ url_for('static', filename='images/logo.jpg') }}" class="hero-logo" alt="Segambut Akka Curry House Logo" />
-        <h1 class="hero-title">Celebrating 50 Years of Flavor</h1>
-        <p class="hero-subtitle">Half a century of authentic South Indian cuisine</p>
-        <div class="hero-cta">
-            <a href="{{ url_for('menu') }}" class="btn btn-primary btn-lg btn-ripple">
-                <i class="fas fa-utensils me-2"></i>Explore Our Menu
+<!-- Hero -->
+<section class="home-hero">
+    <div class="home-hero__bg" aria-hidden="true"></div>
+    <div class="ak-container">
+        <div class="home-hero__grid">
+            <div class="home-hero__copy">
+                <span class="home-hero__badge"><b>SINCE 1975</b> Segambut, Kuala Lumpur</span>
+                <h1>Fifty years of flavour, <em>made with love.</em></h1>
+                <p class="home-hero__sub">Crispy thosai, fluffy idli and frothy teh tarik, cooked from Akka's own Tamil Nadu recipes. Half a century of authentic South Indian food.</p>
+                <div class="ak-btn-row ak-btn-row--stack">
+                    <a href="{{ url_for('menu') }}" class="ak-btn ak-btn--primary">
+                        <i class="fas fa-utensils"></i> Explore our menu
+                    </a>
+                    <a href="https://wa.me/60166363775" class="ak-btn ak-btn--ghost" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Order on WhatsApp
+                    </a>
+                </div>
+                <div class="home-hero__meta">
+                    <span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span>
+                    <span data-open-status></span>
+                </div>
+            </div>
+
+            <div class="home-seal" aria-hidden="true">
+                <svg viewBox="0 0 200 200">
+                    <defs><path id="sealPath" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+                    <text><textPath href="#sealPath" textLength="510" lengthAdjust="spacing">AUTHENTIC SOUTH INDIAN &#8226; SINCE 1975 &#8226; SEGAMBUT KL &#8226;</textPath></text>
+                </svg>
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="" width="200" height="200" fetchpriority="high" />
+            </div>
+        </div>
+    </div>
+    <a href="#stats" class="home-hero__scroll" aria-label="Scroll down"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<!-- Stats -->
+<section class="home-stats" id="stats">
+    <div class="ak-container">
+        <div class="home-stats__card" data-reveal>
+            <div class="home-stat">
+                <div class="home-stat__num" data-count="50" data-suffix="+">50+</div>
+                <div class="home-stat__label">Years of excellence</div>
+            </div>
+            <div class="home-stat">
+                <div class="home-stat__num" data-count="10000" data-suffix="+">10,000+</div>
+                <div class="home-stat__label">Happy customers</div>
+            </div>
+            <div class="home-stat">
+                <div class="home-stat__num" data-count="50" data-suffix="+">50+</div>
+                <div class="home-stat__label">Signature dishes</div>
+            </div>
+            <div class="home-stat">
+                <div class="home-stat__num" data-count="100" data-suffix="%">100%</div>
+                <div class="home-stat__label">Authentic</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story -->
+<section class="ak-section home-story">
+    <div class="ak-container home-story__grid">
+        <div class="home-story__media" data-reveal>
+            <img src="{{ url_for('static', filename='images/web/bananaLeaf.jpg') }}" alt="Traditional banana leaf meal" loading="lazy" width="800" height="1000" />
+            <div class="home-story__stamp">
+                <strong>1975</strong>
+                <span>Est. in Segambut</span>
+            </div>
+        </div>
+        <div data-reveal style="--d:1">
+            <span class="ak-eyebrow">Our story</span>
+            <h2 class="ak-h2">A neighbourhood kitchen with a <em>village heart</em></h2>
+            <p class="ak-lead">Since 1975, Segambut Akka Curry House has been a cornerstone of authentic South Indian cuisine in Kuala Lumpur.</p>
+            <p style="color:var(--ak-muted);">Founded by Akka herself with recipes inherited from her village in Tamil Nadu, we've grown from a humble eatery into a beloved community hub. Every dish is still prepared with the same love and dedication that made us famous.</p>
+            <blockquote>
+                &ldquo;Food that comforts the soul.&rdquo;
+                <cite>Akka's vision, honoured in every dish</cite>
+            </blockquote>
+            <a href="{{ url_for('about') }}" class="ak-btn ak-btn--outline">
+                Read our full story <i class="fas fa-arrow-right"></i>
             </a>
-            <a href="https://wa.me/60166363775" class="btn btn-light btn-lg btn-ripple" target="_blank">
-                <i class="fab fa-whatsapp me-2"></i>Order Now
+        </div>
+    </div>
+</section>
+
+<!-- Dishes marquee -->
+<section class="home-marquee" aria-label="Dishes from our kitchen">
+    <div class="home-marquee__track">
+        {% for pass_no in range(2) %}
+            {% for i in range(1, 11) %}
+            <a href="{{ url_for('gallery') }}" class="home-marquee__item"
+               {% if pass_no == 1 %}aria-hidden="true" tabindex="-1"{% endif %}>
+                <img src="{{ url_for('static', filename='foods/thumbs/food' ~ i ~ '.jpg') }}" alt="{% if pass_no == 0 %}Dish {{ i }} from our kitchen{% endif %}" loading="lazy" width="260" height="260" />
             </a>
-        </div>
-    </div>
-    <div class="scroll-indicator">
-        <i class="fas fa-chevron-down"></i>
+            {% endfor %}
+        {% endfor %}
     </div>
 </section>
 
-<!-- Stats Section -->
-<section class="stats-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-3 col-6 mb-4 mb-md-0" data-animate>
-                <div class="stat-card">
-                    <div class="stat-number" data-count="50">0</div>
-                    <div class="stat-label">Years of Excellence</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6 mb-4 mb-md-0" data-animate>
-                <div class="stat-card">
-                    <div class="stat-number" data-count="10000">0</div>
-                    <div class="stat-label">Happy Customers</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-animate>
-                <div class="stat-card">
-                    <div class="stat-number" data-count="50">0</div>
-                    <div class="stat-label">Signature Dishes</div>
-                </div>
-            </div>
-            <div class="col-md-3 col-6" data-animate>
-                <div class="stat-card">
-                    <div class="stat-number" data-count="100">0</div>
-                    <div class="stat-label">% Authentic</div>
-                </div>
-            </div>
+<!-- Why us -->
+<section class="ak-section home-why" style="margin-top: clamp(4rem, 9vw, 7rem);">
+    <div class="ak-container">
+        <div class="ak-center" data-reveal>
+            <span class="ak-eyebrow">Why Akka's</span>
+            <h2 class="ak-h2">What makes us <em>special</em></h2>
+            <p class="ak-lead">The same recipes, the same methods and the same warm welcome for more than five decades.</p>
         </div>
-    </div>
-</section>
 
-<!-- About Section -->
-<section class="about-section">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6 mb-4 mb-lg-0" data-animate>
-                <img src="{{ url_for('static', filename='images/bananaLeaf.jpg') }}" class="img-fluid about-image" alt="Traditional Banana Leaf Meal" />
-            </div>
-            <div class="col-lg-6" data-animate>
-                <h2 class="display-4 fw-bold mb-4">Our Story</h2>
-                <p class="lead mb-4">
-                    Since 1975, Segambut Akka Curry House has been a cornerstone of authentic South Indian cuisine in Kuala Lumpur.
-                </p>
-                <p class="mb-4">
-                    Founded by Akka herself with recipes inherited from her village in Tamil Nadu, we've grown from a humble eatery to a beloved community hub. Every dish is prepared with the same love and dedication that made us famous.
-                </p>
-                <p class="mb-4">
-                    We honor Akka's vision of <em>"food that comforts the soul"</em> with every dish we serve.
-                </p>
-                <a href="{{ url_for('about') }}" class="btn btn-primary btn-lg">
-                    <i class="fas fa-book-open me-2"></i>Read Our Full Story
-                </a>
-            </div>
+        <div class="home-bento">
+            <article class="home-card home-card--feature" data-reveal>
+                <div class="home-card__icon"><i class="fas fa-pepper-hot"></i></div>
+                <h3>Fresh-ground spices, every day</h3>
+                <p>We grind our spices daily for maximum aroma and authentic taste in every dish we prepare.</p>
+            </article>
+            <article class="home-card" data-reveal style="--d:1">
+                <div class="home-card__icon"><i class="fas fa-heart"></i></div>
+                <h3>Family recipes</h3>
+                <p>Original recipes passed down through generations, keeping the flavours of Tamil Nadu alive.</p>
+            </article>
+            <article class="home-card" data-reveal style="--d:2">
+                <div class="home-card__icon"><i class="fas fa-fire"></i></div>
+                <h3>Traditional cooking</h3>
+                <p>Time-honoured methods that bring out the true essence of South Indian cuisine.</p>
+            </article>
+            <article class="home-card" data-reveal style="--d:1">
+                <div class="home-card__icon"><i class="fas fa-users"></i></div>
+                <h3>Community spirit</h3>
+                <p>More than a restaurant: a gathering place where friends and families come together.</p>
+            </article>
+            <article class="home-card" data-reveal style="--d:2">
+                <div class="home-card__icon"><i class="fas fa-medal"></i></div>
+                <h3>50 years of excellence</h3>
+                <p>Half a century of consistent quality that keeps customers coming back.</p>
+            </article>
         </div>
     </div>
 </section>
 
-<!-- Timeline Section -->
-<section class="timeline-section">
-    <div class="container">
-        <h2 class="text-center display-4 fw-bold mb-5" data-animate>Our Journey Through Time</h2>
-        <div class="timeline">
-            <div class="timeline-item" data-animate>
-                <div class="timeline-content">
-                    <div class="timeline-year">1975</div>
-                    <h3 class="h4 mb-3">The Beginning</h3>
-                    <p>Akka opens the first restaurant with traditional recipes from Tamil Nadu. A dream to share authentic flavors begins.</p>
-                </div>
-                <div class="timeline-dot"></div>
-            </div>
-
-            <div class="timeline-item" data-animate>
-                <div class="timeline-content">
-                    <div class="timeline-year">1990s</div>
-                    <h3 class="h4 mb-3">Community Favorite</h3>
-                    <p>Word of mouth transforms us from a small eatery into a beloved community gathering place.</p>
-                </div>
-                <div class="timeline-dot"></div>
-            </div>
-
-            <div class="timeline-item" data-animate>
-                <div class="timeline-content">
-                    <div class="timeline-year">2000s</div>
-                    <h3 class="h4 mb-3">Preserving Tradition</h3>
-                    <p>We double down on authenticity, maintaining traditional cooking methods while modernizing service.</p>
-                </div>
-                <div class="timeline-dot"></div>
-            </div>
-
-            <div class="timeline-item" data-animate>
-                <div class="timeline-content">
-                    <div class="timeline-year">Today</div>
-                    <h3 class="h4 mb-3">50 Years Strong</h3>
-                    <p>Celebrating half a century of serving authentic South Indian cuisine, honoring Akka's legacy every single day.</p>
-                </div>
-                <div class="timeline-dot"></div>
-            </div>
+<!-- Journey -->
+<section class="ak-section home-journey">
+    <div class="ak-container">
+        <div data-reveal>
+            <span class="ak-eyebrow" style="color:var(--ak-turmeric);">Our journey</span>
+            <h2 class="ak-h2">Five decades, <em>one kitchen</em></h2>
         </div>
+        <ol class="home-timeline">
+            <li data-reveal>
+                <div class="home-timeline__card">
+                    <div class="home-timeline__year">1975</div>
+                    <h3>The beginning</h3>
+                    <p>Akka opens her doors with traditional recipes from Tamil Nadu. A dream to share authentic flavours begins.</p>
+                </div>
+            </li>
+            <li data-reveal style="--d:1">
+                <div class="home-timeline__card">
+                    <div class="home-timeline__year">1990s</div>
+                    <h3>Community favourite</h3>
+                    <p>Word of mouth turns a small eatery into a beloved community gathering place.</p>
+                </div>
+            </li>
+            <li data-reveal style="--d:2">
+                <div class="home-timeline__card">
+                    <div class="home-timeline__year">2000s</div>
+                    <h3>Preserving tradition</h3>
+                    <p>We double down on authenticity, keeping traditional cooking while modernising service.</p>
+                </div>
+            </li>
+            <li data-reveal style="--d:3">
+                <div class="home-timeline__card">
+                    <div class="home-timeline__year">Today</div>
+                    <h3>50 years strong</h3>
+                    <p>Celebrating half a century of South Indian cooking and honouring Akka's legacy every day.</p>
+                </div>
+            </li>
+        </ol>
     </div>
 </section>
 
-<!-- Specialties Section -->
-<section class="specialties-section">
-    <div class="container">
-        <h2 class="text-center display-4 fw-bold mb-5" data-animate>What Makes Us Special</h2>
-        <div class="row g-4">
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-pepper-hot"></i>
-                    </div>
-                    <h3 class="specialty-title">Fresh Ground Spices</h3>
-                    <p>We grind our spices daily for maximum aroma and authentic taste in every dish we prepare.</p>
-                </div>
+<!-- CTA -->
+<section class="ak-section">
+    <div class="ak-container">
+        <div class="home-cta__card" data-reveal>
+            <span class="ak-eyebrow" style="color:var(--ak-turmeric);">Visit us today</span>
+            <h2>Come hungry. <em>Leave happy.</em></h2>
+            <p>Open every day from 7 AM to 4 PM in Segambut. Drop by for breakfast or order ahead on WhatsApp.</p>
+            <div class="ak-btn-row ak-btn-row--stack">
+                <a href="{{ url_for('menu') }}" class="ak-btn ak-btn--primary"><i class="fas fa-utensils"></i> View menu</a>
+                <a href="https://wa.me/60166363775" class="ak-btn ak-btn--wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Segambut+Akka+Curry+House+Jalan+Batu+Estate+51200+Kuala+Lumpur" class="ak-btn ak-btn--ghost" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> Directions</a>
             </div>
-
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h3 class="specialty-title">Authentic Cooking</h3>
-                    <p>Traditional cooking methods passed down through generations for the most authentic flavors.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <h3 class="specialty-title">Family Recipes</h3>
-                    <p>Original recipes passed down through generations, keeping the authentic flavors of Tamil Nadu alive.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-fire"></i>
-                    </div>
-                    <h3 class="specialty-title">Traditional Cooking</h3>
-                    <p>Using time-honored cooking methods that bring out the true essence of South Indian cuisine.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h3 class="specialty-title">Community Spirit</h3>
-                    <p>More than a restaurant - we're a gathering place where friends and families come together.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4" data-animate>
-                <div class="specialty-card">
-                    <div class="specialty-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3 class="specialty-title">50 Years Excellence</h3>
-                    <p>Half a century of consistent quality and authentic taste that keeps customers coming back.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA Section -->
-<section class="cta-section" data-animate>
-    <div class="container">
-        <h2 class="cta-title">Experience Authentic South Indian Cuisine</h2>
-        <p class="cta-subtitle">Visit us today and taste the tradition</p>
-        <div>
-            <a href="{{ url_for('menu') }}" class="btn btn-light btn-lg me-3 mb-3 btn-ripple">
-                <i class="fas fa-utensils me-2"></i>View Menu
-            </a>
-            <a href="https://wa.me/60166363775" class="btn btn-success btn-lg mb-3 btn-ripple" target="_blank">
-                <i class="fab fa-whatsapp me-2"></i>Order via WhatsApp
-            </a>
         </div>
     </div>
 </section>
@@ -648,41 +409,32 @@
 
 {% block scripts %}
 <script>
-    // Counter animation
-    function animateCounters() {
-        const counters = document.querySelectorAll('[data-count]');
+    // Count-up animation for the stats (runs once when visible)
+    (function () {
+        var counters = document.querySelectorAll('[data-count]');
+        if (!counters.length || !('IntersectionObserver' in window)) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-        counters.forEach(counter => {
-            const target = parseInt(counter.getAttribute('data-count'));
-            const duration = 2000;
-            const increment = target / (duration / 16);
-            let current = 0;
-
-            const updateCounter = () => {
-                current += increment;
-                if (current < target) {
-                    counter.textContent = Math.floor(current);
-                    requestAnimationFrame(updateCounter);
-                } else {
-                    counter.textContent = target + (counter.parentElement.querySelector('.stat-label').textContent.includes('%') ? '%' : '+');
-                }
+        var run = function (el) {
+            var target = parseInt(el.getAttribute('data-count'), 10);
+            var suffix = el.getAttribute('data-suffix') || '';
+            var start = null, duration = 1800;
+            var step = function (ts) {
+                if (!start) start = ts;
+                var p = Math.min((ts - start) / duration, 1);
+                var eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased).toLocaleString('en-US') + (p === 1 ? suffix : '');
+                if (p < 1) requestAnimationFrame(step);
             };
+            requestAnimationFrame(step);
+        };
 
-            // Start animation when element is in viewport
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        updateCounter();
-                        observer.unobserve(entry.target);
-                    }
-                });
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) { run(entry.target); io.unobserve(entry.target); }
             });
-
-            observer.observe(counter);
-        });
-    }
-
-    // Initialize counter animation
-    document.addEventListener('DOMContentLoaded', animateCounters);
+        }, { threshold: 0.4 });
+        counters.forEach(function (c) { c.textContent = '0'; io.observe(c); });
+    })();
 </script>
 {% endblock %}
