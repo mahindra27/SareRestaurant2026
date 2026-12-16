@@ -1,54 +1,12 @@
-// Service Worker for PWA Support and Offline Capability
-const CACHE_NAME = 'segambut-akka-v1';
-const urlsToCache = [
-    '/',
-    '/static/css/modern-styles.css',
-    '/static/css/site.css',
-    '/static/js/app.js',
-    '/static/images/logo.jpg',
-    '/menu',
-    '/gallery',
-    '/about'
-];
+// This site no longer uses a service worker.
+// Any browser that still has the old one installed will pick up this
+// version, delete the old cached pages and remove itself.
+self.addEventListener('install', () => self.skipWaiting());
 
-// Install Service Worker
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                console.log('Opened cache');
-                return cache.addAll(urlsToCache);
-            })
-    );
-});
-
-// Cache and return requests
-self.addEventListener('fetch', event => {
-    event.respondWith(
-        caches.match(event.request)
-            .then(response => {
-                // Cache hit - return response
-                if (response) {
-                    return response;
-                }
-                return fetch(event.request);
-            }
-        )
-    );
-});
-
-// Update Service Worker
 self.addEventListener('activate', event => {
-    const cacheWhitelist = [CACHE_NAME];
     event.waitUntil(
-        caches.keys().then(cacheNames => {
-            return Promise.all(
-                cacheNames.map(cacheName => {
-                    if (cacheWhitelist.indexOf(cacheName) === -1) {
-                        return caches.delete(cacheName);
-                    }
-                })
-            );
-        })
+        caches.keys()
+            .then(keys => Promise.all(keys.map(key => caches.delete(key))))
+            .then(() => self.registration.unregister())
     );
 });

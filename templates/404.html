@@ -2,29 +2,53 @@
 
 {% block title %}404 - Page Not Found | Segambut Akka Curry House{% endblock %}
 
+{% block head %}
+<meta name="robots" content="noindex" />
+<style>
+    .err {
+        position: relative; isolation: isolate; overflow: hidden;
+        min-height: calc(100svh - var(--ak-nav-h) - var(--ak-actionbar-h));
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        padding: clamp(3rem, 8vw, 5rem) 0; color: #fff; background: var(--ak-maroon-deep);
+    }
+    .err::before {
+        content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0.18;
+        background: url('{{ url_for('static', filename='images/web/spices1.jpg') }}') center/cover;
+    }
+    .err::after {
+        content: ""; position: absolute; inset: 0; z-index: -1;
+        background: radial-gradient(ellipse at 50% 30%, rgba(232, 111, 36, 0.35), transparent 60%);
+    }
+    .err__code {
+        font-family: var(--ak-font-display); font-weight: 800; line-height: 0.9;
+        font-size: clamp(6rem, 26vw, 12rem); letter-spacing: -0.04em;
+        background: linear-gradient(135deg, var(--ak-turmeric), var(--ak-saffron));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .err__icon {
+        width: 72px; height: 72px; margin: 1.25rem auto 1.5rem; border-radius: 22px;
+        display: grid; place-items: center; font-size: 1.8rem; color: #2A1208;
+        background: var(--ak-turmeric); box-shadow: 0 0 0 10px rgba(244, 169, 27, 0.15);
+        animation: errBob 3s ease-in-out infinite;
+    }
+    @keyframes errBob { 50% { transform: translateY(-8px); } }
+    .err h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 700; margin: 0 0 0.75rem; }
+    .err h1 em { color: var(--ak-turmeric); }
+    .err p { max-width: 480px; margin: 0 auto 2rem; color: rgba(255, 255, 255, 0.8); font-size: 1.05rem; }
+    .err .ak-btn-row { justify-content: center; }
+</style>
+{% endblock %}
+
 {% block content %}
-<section class="error-section" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #fff3e0, #ffe0b2); text-align: center; padding: 4rem 2rem;">
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <div class="error-content" data-animate>
-                    <h1 class="display-1 fw-bold" style="font-size: 8rem; color: var(--primary-color); text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">404</h1>
-                    <h2 class="mb-4">Oops! Page Not Found</h2>
-                    <p class="lead mb-4">The page you're looking for seems to have wandered off like the aroma of our freshly cooked curry.</p>
-                    <div class="mb-4">
-                        <i class="fas fa-utensils fa-3x mb-3" style="color: var(--primary-color);"></i>
-                    </div>
-                    <p class="mb-4">Let's get you back to something delicious!</p>
-                    <div class="d-flex gap-3 justify-content-center flex-wrap">
-                        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg btn-ripple">
-                            <i class="fas fa-home me-2"></i>Go Home
-                        </a>
-                        <a href="{{ url_for('menu') }}" class="btn btn-outline-primary btn-lg">
-                            <i class="fas fa-utensils me-2"></i>View Menu
-                        </a>
-                    </div>
-                </div>
-            </div>
+<section class="err">
+    <div class="ak-container">
+        <div class="err__code" aria-hidden="true">404</div>
+        <div class="err__icon" aria-hidden="true"><i class="fas fa-bowl-food"></i></div>
+        <h1>Oops! This plate is <em>empty</em></h1>
+        <p>The page you're looking for has wandered off, like the aroma of our freshly cooked curry. Let's get you back to something delicious.</p>
+        <div class="ak-btn-row ak-btn-row--stack">
+            <a href="{{ url_for('index') }}" class="ak-btn ak-btn--primary"><i class="fas fa-house"></i> Go home</a>
+            <a href="{{ url_for('menu') }}" class="ak-btn ak-btn--ghost"><i class="fas fa-utensils"></i> View menu</a>
         </div>
     </div>
 </section>

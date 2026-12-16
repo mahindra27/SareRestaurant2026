@@ -3,292 +3,527 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="theme-color" content="#3B0A13" />
+    <meta name="format-detection" content="telephone=no" />
 
     <title>{% block title %}Segambut Akka Curry House{% endblock %}</title>
 
     <!-- SEO Meta -->
-    <meta name="description" content="Segambut Akka Curry House serves authentic South Indian dishes with love and tradition. Visit us to experience rich flavors and a cozy ambiance." />
-    <meta name="keywords" content="South Indian Food, Curry House, Segambut, Restaurant, Food Gallery, Authentic Indian Cuisine" />
+    <meta name="description" content="{% block description %}Segambut Akka Curry House has served authentic South Indian food in Kuala Lumpur since 1975. Thosai, idli, vadai, teh tarik and more, open daily 7 AM to 4 PM.{% endblock %}" />
+    <meta name="keywords" content="South Indian Food, Curry House, Segambut, Kuala Lumpur, Thosai, Banana Leaf, Authentic Indian Cuisine" />
     <meta name="author" content="Segambut Akka Team" />
     <meta name="robots" content="index, follow" />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{% block og_title %}Segambut Akka Curry House - Authentic South Indian Cuisine{% endblock %}" />
-    <meta property="og:description" content="Celebrating 50 years of authentic South Indian cuisine" />
+    <meta property="og:description" content="Over 50 years of authentic South Indian cuisine in Segambut, Kuala Lumpur" />
     <meta property="og:image" content="{{ url_for('static', filename='images/logo.jpg', _external=True) }}" />
 
     <!-- Favicon -->
-    <link rel="preload" href="{{ url_for('static', filename='images/logo.jpg') }}" as="image" />
-    <link rel="icon" type="image/jpg" sizes="32x32" href="{{ url_for('static', filename='images/logo.jpg') }}" />
+    <link rel="icon" type="image/jpeg" sizes="32x32" href="{{ url_for('static', filename='images/logo.jpg') }}" />
     <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo.jpg') }}" />
 
     <!-- Preconnect to external resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
 
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Fonts: Fraunces (headings) + Plus Jakarta Sans (body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- FontAwesome -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
 
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+    <script>document.documentElement.classList.add('js');</script>
 
-    <!-- AOS (Animate on Scroll) -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+    <style>
+        /* =========================================================
+           Akka Curry House design system
+           ========================================================= */
+        :root {
+            --ak-maroon: #7A1426;
+            --ak-maroon-deep: #3B0A13;
+            --ak-ink: #24140F;
+            --ak-muted: #6B574D;
+            --ak-turmeric: #F4A91B;
+            --ak-saffron: #E86F24;
+            --ak-cream: #FFF8EF;
+            --ak-sand: #F6E9D7;
+            --ak-line: rgba(36, 20, 15, 0.1);
+            --ak-wa: #1DA851;
+            --ak-radius: 22px;
+            --ak-radius-sm: 14px;
+            --ak-shadow: 0 12px 30px -14px rgba(59, 10, 19, 0.28);
+            --ak-shadow-lg: 0 30px 60px -22px rgba(59, 10, 19, 0.4);
+            --ak-nav-h: 68px;
+            --ak-actionbar-h: 0px;
+            --ak-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+            --ak-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --ak-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
 
-    <!-- Custom CSS -->
-    <link href="{{ url_for('static', filename='css/modern-styles.css') }}" rel="stylesheet" />
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--ak-nav-h) + 16px); }
+        body {
+            margin: 0;
+            font-family: var(--ak-font-body);
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--ak-ink);
+            background: var(--ak-cream);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: var(--ak-actionbar-h);
+        }
+        h1, h2, h3, h4 { font-family: var(--ak-font-display); letter-spacing: -0.01em; }
+        img { max-width: 100%; height: auto; }
+        a { color: inherit; }
+        :focus-visible { outline: 3px solid var(--ak-turmeric); outline-offset: 3px; border-radius: 6px; }
+        main { padding-top: var(--ak-nav-h); min-height: 60vh; }
+        .ak-skip { position: absolute; left: 1rem; top: -100px; z-index: 2000; background: #fff; color: var(--ak-maroon-deep); padding: 0.6rem 1rem; border-radius: 10px; font-weight: 700; }
+        .ak-skip:focus { top: 1rem; }
+
+        .ak-container { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+        @media (max-width: 575px) { .ak-container { width: calc(100% - 2rem); } }
+
+        .ak-section { padding: clamp(4rem, 9vw, 7rem) 0; }
+        .ak-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+            color: var(--ak-saffron);
+        }
+        .ak-eyebrow::before { content: ""; width: 28px; height: 2px; background: currentColor; border-radius: 2px; }
+        .ak-h2 {
+            font-size: clamp(2rem, 4.5vw, 3.25rem); font-weight: 700; line-height: 1.1;
+            margin: 0.7rem 0 1rem; color: var(--ak-maroon-deep);
+        }
+        .ak-h2 em { font-style: italic; color: var(--ak-maroon); }
+        .ak-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ak-muted); line-height: 1.75; }
+        .ak-center { text-align: center; }
+        .ak-center .ak-lead { max-width: 640px; margin-inline: auto; }
+
+        /* Buttons */
+        .ak-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            min-height: 50px; padding: 0.8rem 1.6rem; border-radius: 999px;
+            font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none;
+            border: 2px solid transparent; cursor: pointer;
+            transition: transform 0.25s var(--ak-ease), box-shadow 0.25s, background-color 0.25s, color 0.25s, border-color 0.25s;
+        }
+        .ak-btn:hover { transform: translateY(-2px); }
+        .ak-btn:active { transform: translateY(0); }
+        .ak-btn--primary {
+            background: linear-gradient(135deg, var(--ak-turmeric), var(--ak-saffron));
+            color: #2A1208; box-shadow: 0 12px 26px -12px rgba(232, 111, 36, 0.8);
+        }
+        .ak-btn--primary:hover { color: #2A1208; box-shadow: 0 16px 32px -12px rgba(232, 111, 36, 0.9); }
+        .ak-btn--wa { background: var(--ak-wa); color: #fff; box-shadow: 0 12px 26px -12px rgba(29, 168, 81, 0.8); }
+        .ak-btn--wa:hover { color: #fff; background: #17904A; }
+        .ak-btn--ghost { border-color: rgba(255, 255, 255, 0.5); color: #fff; background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(6px); }
+        .ak-btn--ghost:hover { background: #fff; color: var(--ak-maroon-deep); border-color: #fff; }
+        .ak-btn--outline { border-color: var(--ak-maroon); color: var(--ak-maroon); background: transparent; }
+        .ak-btn--outline:hover { background: var(--ak-maroon); color: #fff; }
+        .ak-btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        @media (max-width: 480px) {
+            .ak-btn-row--stack { flex-direction: column; }
+            .ak-btn-row--stack .ak-btn { width: 100%; }
+        }
+
+        /* Page hero (inner pages) */
+        .ak-page-hero {
+            position: relative; isolation: isolate; overflow: hidden;
+            color: #fff; text-align: center; background: var(--ak-maroon-deep);
+            padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 11vw, 8rem);
+        }
+        .ak-page-hero__bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; }
+        .ak-page-hero::after {
+            content: ""; position: absolute; inset: 0; z-index: -1;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(232, 111, 36, 0.35), transparent 60%),
+                linear-gradient(180deg, rgba(59, 10, 19, 0.75), rgba(59, 10, 19, 0.93));
+        }
+        .ak-page-hero .ak-eyebrow { color: var(--ak-turmeric); }
+        .ak-page-hero h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.05; margin: 0.8rem 0 1rem; }
+        .ak-page-hero h1 em { color: var(--ak-turmeric); font-style: italic; font-weight: 700; }
+        .ak-page-hero p { max-width: 620px; margin: 0 auto; color: rgba(255, 255, 255, 0.82); font-size: clamp(1rem, 1.6vw, 1.15rem); }
+
+        /* Cream sheet that overlaps the hero with rounded top corners */
+        .ak-sheet { position: relative; z-index: 1; background: var(--ak-cream); border-radius: 32px 32px 0 0; margin-top: -40px; }
+
+        /* Scroll reveal */
+        .js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ak-ease), transform 0.8s var(--ak-ease); transition-delay: calc(var(--d, 0) * 90ms); }
+        .js [data-reveal].is-visible { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+
+        /* Open / closed pill */
+        [data-open-status] { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; font-size: 0.85rem; }
+        [data-open-status]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+        [data-open-status].is-open { color: #2BC46B; }
+        [data-open-status].is-open::before { box-shadow: 0 0 0 4px rgba(43, 196, 107, 0.25); animation: akPing 2s infinite; }
+        [data-open-status].is-closed { color: #F08A7E; }
+        @keyframes akPing { 50% { box-shadow: 0 0 0 7px rgba(43, 196, 107, 0); } }
+
+        /* ---------------- Navigation ---------------- */
+        .ak-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1030; height: var(--ak-nav-h);
+            background: rgba(59, 10, 19, 0.78);
+            -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px);
+            border-bottom: 1px solid rgba(244, 169, 27, 0.18);
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .ak-nav.is-scrolled, .ak-nav.is-menu-open { background: rgba(59, 10, 19, 0.96); box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.5); }
+        .ak-nav__inner { height: 100%; display: flex; align-items: center; gap: 1rem; }
+        .ak-brand { display: flex; align-items: center; gap: 0.7rem; color: #fff; text-decoration: none; margin-right: auto; min-width: 0; }
+        .ak-brand:hover { color: #fff; }
+        .ak-brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ak-turmeric); flex-shrink: 0; }
+        .ak-brand strong { display: block; font-family: var(--ak-font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+        .ak-brand small { display: block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); white-space: nowrap; }
+        .ak-nav__links ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+        .ak-nav__links a {
+            display: block; padding: 0.55rem 1rem; border-radius: 999px;
+            color: rgba(255, 255, 255, 0.82); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .ak-nav__links a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+        .ak-nav__links a.is-active { color: #2A1208; background: var(--ak-turmeric); }
+        .ak-nav__cta { min-height: 42px; padding: 0.5rem 1.15rem; font-size: 0.92rem; }
+        .ak-nav__toggle {
+            display: none; position: relative; width: 46px; height: 46px; flex-shrink: 0;
+            border: 0; border-radius: 14px; background: rgba(255, 255, 255, 0.1); cursor: pointer;
+        }
+        .ak-nav__toggle span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.3s var(--ak-ease), top 0.3s var(--ak-ease); }
+        .ak-nav__toggle span:first-child { top: 18px; }
+        .ak-nav__toggle span:last-child { top: 26px; }
+        .ak-nav__toggle[aria-expanded="true"] span:first-child { top: 22px; transform: rotate(45deg); }
+        .ak-nav__toggle[aria-expanded="true"] span:last-child { top: 22px; transform: rotate(-45deg); }
+
+        .ak-mobile-menu {
+            position: fixed; top: var(--ak-nav-h); left: 0; right: 0; bottom: 0; z-index: 1029;
+            background: var(--ak-maroon-deep); color: #fff; overflow-y: auto;
+            padding: 1.25rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: opacity 0.25s, transform 0.3s var(--ak-ease), visibility 0.25s;
+        }
+        .ak-mobile-menu.is-open { opacity: 1; visibility: visible; transform: none; }
+        .ak-mobile-menu ul { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+        .ak-mobile-menu li + li { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+        .ak-mobile-menu ul a {
+            display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0.25rem;
+            font-family: var(--ak-font-display); font-size: 1.75rem; font-weight: 700;
+            color: #fff; text-decoration: none;
+        }
+        .ak-mobile-menu ul a i { width: 28px; font-size: 1.1rem; color: var(--ak-turmeric); }
+        .ak-mobile-menu ul a::after { content: "\2192"; margin-left: auto; font-family: var(--ak-font-body); font-size: 1.2rem; opacity: 0.4; }
+        .ak-mobile-menu ul a.is-active { color: var(--ak-turmeric); }
+        .ak-mobile-menu .ak-btn { width: 100%; margin-bottom: 0.75rem; }
+        .ak-mobile-menu__meta { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--ak-radius-sm); background: rgba(255, 255, 255, 0.06); font-size: 0.92rem; color: rgba(255, 255, 255, 0.75); }
+        .ak-mobile-menu__meta div + div { margin-top: 0.4rem; }
+        body.ak-no-scroll { overflow: hidden; }
+
+        @media (max-width: 991px) {
+            .ak-nav__links, .ak-nav__cta { display: none; }
+            .ak-nav__toggle { display: block; }
+        }
+        @media (min-width: 992px) { .ak-mobile-menu { display: none; } }
+        @media (max-width: 360px) { .ak-brand small { display: none; } }
+
+        /* ---------------- Footer ---------------- */
+        .ak-footer { background: #22060B; color: rgba(255, 255, 255, 0.72); padding: clamp(3.5rem, 7vw, 5rem) 0 1.5rem; font-size: 0.95rem; }
+        .ak-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr 0.8fr; }
+        .ak-footer h3 { font-family: var(--ak-font-body); font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ak-turmeric); margin: 0 0 1rem; font-weight: 700; }
+        .ak-footer__brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
+        .ak-footer__brand img { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--ak-turmeric); object-fit: cover; }
+        .ak-footer__brand strong { font-family: var(--ak-font-display); font-size: 1.35rem; color: #fff; line-height: 1.15; display: block; }
+        .ak-footer p { margin: 0 0 0.6rem; }
+        .ak-footer a { color: rgba(255, 255, 255, 0.85); text-decoration: none; }
+        .ak-footer a:hover { color: var(--ak-turmeric); }
+        .ak-footer ul { list-style: none; margin: 0; padding: 0; }
+        .ak-footer li { margin-bottom: 0.55rem; }
+        .ak-footer__icon-row { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+        .ak-footer__icon-row a {
+            width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+            background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 1.1rem;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .ak-footer__icon-row a:hover { background: var(--ak-turmeric); color: #2A1208; transform: translateY(-3px); }
+        .ak-footer__bottom { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); }
+        .ak-footer__dev { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+        .ak-footer__dev b { color: #fff; font-weight: 700; }
+        .ak-footer__dev a { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 0.9rem; transition: background-color 0.2s, color 0.2s; }
+        .ak-footer__dev a:hover { background: var(--ak-turmeric); color: #2A1208; }
+        @media (max-width: 991px) { .ak-footer__grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 575px) { .ak-footer__grid { grid-template-columns: 1fr; gap: 2rem; } .ak-footer__bottom { justify-content: center; text-align: center; } }
+
+        /* ---------------- WhatsApp float (desktop) + action bar (mobile) ---------------- */
+        .ak-wa-float {
+            position: fixed; right: 24px; bottom: 24px; z-index: 1020;
+            width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+            background: #25D366; color: #fff; font-size: 1.9rem; text-decoration: none;
+            box-shadow: 0 14px 30px -10px rgba(37, 211, 102, 0.7);
+            transition: transform 0.25s var(--ak-ease);
+        }
+        .ak-wa-float:hover { color: #fff; transform: scale(1.08); }
+
+        .ak-actionbar { display: none; }
+        @media (max-width: 767px) {
+            :root { --ak-actionbar-h: calc(64px + env(safe-area-inset-bottom)); }
+            .ak-wa-float { display: none; }
+            .ak-actionbar {
+                display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 0.5rem;
+                position: fixed; left: 0; right: 0; bottom: 0; z-index: 1020;
+                padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+                background: rgba(255, 248, 239, 0.94);
+                -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+                border-top: 1px solid var(--ak-line);
+                box-shadow: 0 -10px 30px -18px rgba(59, 10, 19, 0.45);
+            }
+            .ak-actionbar a {
+                display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+                min-height: 48px; border-radius: 14px; text-decoration: none;
+                font-weight: 700; font-size: 0.9rem; color: var(--ak-maroon-deep); background: var(--ak-sand);
+            }
+            .ak-actionbar a.is-primary { background: var(--ak-wa); color: #fff; }
+            body.ak-no-scroll .ak-actionbar { display: none; }
+        }
+    </style>
 
     {% block head %}{% endblock %}
 
-    <style>
-        /* Critical inline styles for performance - Indian Theme */
-        :root {
-            --saffron: #FF9933;
-            --maroon: #800000;
-            --gold: #FFD700;
-            --light: #fff;
-            --navbar-height: 70px;
-        }
-
-        /* Prevent FOUC (Flash of Unstyled Content) */
-        .navbar-custom {
-            background: linear-gradient(135deg, var(--saffron), #E65100) !important;
-            border-bottom: 4px solid var(--gold);
-            height: var(--navbar-height);
-        }
-
-        main {
-            padding-top: var(--navbar-height);
-            min-height: calc(100vh - var(--navbar-height) - 50px);
-        }
-
-        /* Preloader - Auto-hide with CSS animation as fallback */
-        .preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--saffron), var(--maroon));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            animation: fadeOutPreloader 0.5s ease 1s forwards;
-        }
-
-        @keyframes fadeOutPreloader {
-            to {
-                opacity: 0;
-                visibility: hidden;
-            }
-        }
-
-        .preloader-spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top-color: var(--gold);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-    </style>
+    <!-- Structured data so Google can show hours, phone and address -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Segambut Akka Curry House",
+        "image": "{{ url_for('static', filename='images/logo.jpg', _external=True) }}",
+        "url": "{{ url_for('index', _external=True) }}",
+        "telephone": "+60166363775",
+        "servesCuisine": ["South Indian", "Malaysian Indian"],
+        "foundingDate": "1975",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jalan Batu Estate, Kawasan Perusahaan Segambut",
+            "addressLocality": "Kuala Lumpur",
+            "postalCode": "51200",
+            "addressCountry": "MY"
+        },
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "07:00",
+            "closes": "16:00"
+        }]
+    }
+    </script>
 </head>
 <body>
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="preloader-spinner"></div>
-    </div>
-    <!-- Preloader -->
-    <div class="preloader">
-        <div class="preloader-spinner"></div>
-    </div>
+    {# ---- Shared settings: change these in one place ---- #}
+    {% set wa_link = 'https://wa.me/60166363775' %}
+    {% set phone_display = '+60 16-636 3775' %}
+    {% set phone_link = 'tel:+60166363775' %}
+    {% set directions_link = 'https://www.google.com/maps/dir/?api=1&destination=Segambut+Akka+Curry+House+Jalan+Batu+Estate+51200+Kuala+Lumpur' %}
+    {# Paste your page links here to show the icons in the footer. Empty = hidden. #}
+    {% set facebook_url = '' %}
+    {% set instagram_url = '' %}
 
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-custom fixed-top" role="navigation" aria-label="Main navigation">
-            <div class="container">
-                <a class="navbar-brand d-flex align-items-center" href="{{ url_for('index') }}" aria-label="Segambut Akka Curry House Home">
-                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Segambut Akka Curry House Logo" width="42" height="42" loading="eager" />
-                    <span class="d-none d-md-inline">Segambut Akka Curry House</span>
-                    <span class="d-inline d-md-none">Akka Curry</span>
-                </a>
+    {% set nav_items = [
+        ('index', 'Home', 'fa-house'),
+        ('menu', 'Menu', 'fa-utensils'),
+        ('gallery', 'Gallery', 'fa-images'),
+        ('about', 'About', 'fa-circle-info')
+    ] %}
+    {% set current_page = active_page if active_page is defined else request.endpoint %}
 
-                <button class="navbar-toggler border-0 shadow-none" type="button"
-                        data-bs-toggle="offcanvas" data-bs-target="#offNav"
-                        aria-controls="offNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <i class="fas fa-bars fa-lg text-light"></i>
-                </button>
+    <a href="#main" class="ak-skip">Skip to content</a>
 
-                <div class="offcanvas offcanvas-end" tabindex="-1" id="offNav" aria-labelledby="offNavLabel">
-                    <div class="offcanvas-header bg-dark text-white">
-                        <h5 id="offNavLabel" class="mb-0 fw-bold">Menu</h5>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
-                                aria-label="Close"></button>
-                    </div>
-                    <div class="offcanvas-body p-lg-0">
-                        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                                <a class="nav-link {% if active_page == 'index' %}active{% endif %}" 
-                                   href="{{ url_for('index') }}" 
-                                   aria-current="{% if active_page == 'index' %}page{% else %}false{% endif %}">
-                                    <i class="fas fa-home me-2"></i>Home
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {% if active_page == 'menu' %}active{% endif %}" 
-                                   href="{{ url_for('menu') }}" 
-                                   aria-current="{% if active_page == 'menu' %}page{% else %}false{% endif %}">
-                                    <i class="fas fa-utensils me-2"></i>Menu
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {% if active_page == 'gallery' %}active{% endif %}" 
-                                   href="{{ url_for('gallery') }}" 
-                                   aria-current="{% if active_page == 'gallery' %}page{% else %}false{% endif %}">
-                                    <i class="fas fa-images me-2"></i>Gallery
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {% if active_page == 'about' %}active{% endif %}" 
-                                   href="{{ url_for('about') }}" 
-                                   aria-current="{% if active_page == 'about' %}page{% else %}false{% endif %}">
-                                    <i class="fas fa-info-circle me-2"></i>About
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </nav>
+    <header class="ak-nav" id="akNav">
+        <div class="ak-container ak-nav__inner">
+            <a class="ak-brand" href="{{ url_for('index') }}" aria-label="Segambut Akka Curry House home">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="" width="44" height="44" />
+                <span>
+                    <strong>Akka Curry House</strong>
+                    <small>Segambut &middot; Since 1975</small>
+                </span>
+            </a>
+
+            <nav class="ak-nav__links" aria-label="Main navigation">
+                <ul>
+                    {% for endpoint, label, icon in nav_items %}
+                    <li>
+                        <a href="{{ url_for(endpoint) }}" class="{% if current_page == endpoint %}is-active{% endif %}"
+                           {% if current_page == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+
+            <a href="{{ wa_link }}" class="ak-btn ak-btn--primary ak-nav__cta" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i> Order now
+            </a>
+
+            <button class="ak-nav__toggle" type="button" aria-expanded="false" aria-controls="akMobileMenu" aria-label="Open menu">
+                <span></span><span></span>
+            </button>
+        </div>
     </header>
 
-    <main role="main">
+    <div class="ak-mobile-menu" id="akMobileMenu" inert>
+        <ul>
+            {% for endpoint, label, icon in nav_items %}
+            <li>
+                <a href="{{ url_for(endpoint) }}" class="{% if current_page == endpoint %}is-active{% endif %}"
+                   {% if current_page == endpoint %}aria-current="page"{% endif %}>
+                    <i class="fas {{ icon }}"></i>{{ label }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ wa_link }}" class="ak-btn ak-btn--wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
+        <a href="{{ phone_link }}" class="ak-btn ak-btn--ghost"><i class="fas fa-phone"></i> Call {{ phone_display }}</a>
+        <div class="ak-mobile-menu__meta">
+            <div><i class="far fa-clock" style="margin-right:.5rem"></i>Open daily, 7:00 AM to 4:00 PM &nbsp;<span data-open-status></span></div>
+            <div><i class="fas fa-location-dot" style="margin-right:.5rem"></i>Jalan Batu Estate, Segambut, Kuala Lumpur</div>
+        </div>
+    </div>
+
+    <main id="main" role="main">
         {% block content %}{% endblock %}
     </main>
 
-    <footer role="contentinfo" style="background: linear-gradient(135deg, #2c1810, #1a0d08); color: white; padding: 2rem 0 1rem; border-top: 4px solid #FFD700;">
-        <div class="container">
-            <div class="row">
-                <!-- Brand Section -->
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h5 style="color: #FFD700; font-weight: 800; font-size: 1.3rem; margin-bottom: 0.5rem;">
-                        <i class="fas fa-utensils"></i> Segambut Akka
-                    </h5>
-                    <p style="color: #FFE8CC; margin-bottom: 0; font-size: 0.9rem;">Since 1975 | Authentic South Indian Cuisine</p>
-                </div>
-
-                <!-- Contact Section -->
-                <div class="col-md-4 mb-3 mb-md-0">
-                    <h6 style="color: #FFD700; font-weight: 700; margin-bottom: 0.5rem; font-size: 1.1rem;">Contact</h6>
-                    <p style="margin-bottom: 0.3rem; font-size: 0.85rem;">
-                        <i class="fas fa-phone" style="color: #FF9933; width: 18px;"></i> +60 16-636 3775
-                    </p>
-                    <p style="margin-bottom: 0; font-size: 0.85rem;">
-                        <i class="fas fa-clock" style="color: #FF9933; width: 18px;"></i> Daily: 7 AM - 4 PM
-                    </p>
-                </div>
-
-                <!-- Social Section -->
-                <div class="col-md-4 text-md-end">
-                    <h6 style="color: #FFD700; font-weight: 700; margin-bottom: 0.5rem; font-size: 1.1rem;">Follow Us</h6>
-                    <div style="display: flex; gap: 10px; justify-content: flex-start;">
-                        <a href="https://wa.me/60166363775" target="_blank"
-                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #25D366, #128C7E); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
-                           onmouseover="this.style.transform='translateY(-3px)'"
-                           onmouseout="this.style.transform='translateY(0)'">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                        <a href="#"
-                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #1877F2, #0d5dbf); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
-                           onmouseover="this.style.transform='translateY(-3px)'"
-                           onmouseout="this.style.transform='translateY(0)'">
-                            <i class="fab fa-facebook-f"></i>
-                        </a>
-                        <a href="#"
-                           style="width: 38px; height: 38px; background: linear-gradient(135deg, #E4405F, #C13584); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; text-decoration: none; transition: all 0.3s ease;"
-                           onmouseover="this.style.transform='translateY(-3px)'"
-                           onmouseout="this.style.transform='translateY(0)'">
-                            <i class="fab fa-instagram"></i>
-                        </a>
+    <footer class="ak-footer" role="contentinfo">
+        <div class="ak-container">
+            <div class="ak-footer__grid">
+                <div>
+                    <div class="ak-footer__brand">
+                        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="" width="54" height="54" loading="lazy" />
+                        <div>
+                            <strong>Segambut Akka<br>Curry House</strong>
+                        </div>
                     </div>
+                    <p>Authentic South Indian food, cooked the way Akka taught us. Serving Segambut since 1975.</p>
+                    <div class="ak-footer__icon-row">
+                        <a href="{{ wa_link }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        {% if facebook_url %}<a href="{{ facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>{% endif %}
+                        {% if instagram_url %}<a href="{{ instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>{% endif %}
+                        <a href="{{ directions_link }}" target="_blank" rel="noopener" aria-label="Directions on Google Maps"><i class="fas fa-location-dot"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Visit us</h3>
+                    <p>Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur</p>
+                    <p><a href="{{ directions_link }}" target="_blank" rel="noopener">Get directions <i class="fas fa-arrow-right" style="margin-left:.25rem"></i></a></p>
+                </div>
+
+                <div>
+                    <h3>Hours &amp; contact</h3>
+                    <p>Open daily<br><strong style="color:#fff;">7:00 AM to 4:00 PM</strong></p>
+                    <p><span data-open-status></span></p>
+                    <p><a href="{{ phone_link }}"><i class="fas fa-phone" style="margin-right:.5rem"></i>{{ phone_display }}</a></p>
+                </div>
+
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        {% for endpoint, label, icon in nav_items %}
+                        <li><a href="{{ url_for(endpoint) }}">{{ label }}</a></li>
+                        {% endfor %}
+                    </ul>
                 </div>
             </div>
 
-            <!-- Divider -->
-            <div style="height: 1px; background: linear-gradient(to right, transparent, #FFD700, transparent); margin: 1rem 0 0.75rem;"></div>
-
-            <!-- Copyright -->
-            <div style="text-align: center;">
-                <p style="margin: 0; color: #FFE8CC; font-size: 0.85rem;">
-                    &copy; {{ current_year }} <strong style="color: #FFD700;">Segambut Akka Curry House</strong> | <span style="color: #FF9933;">Made with ❤️</span>
-                </p>
+            <div class="ak-footer__bottom">
+                <span>&copy; {{ current_year }} Segambut Akka Curry House. All rights reserved.</span>
+                <span class="ak-footer__dev">Website by <b>Mahindra Prasad</b>
+                    <a href="https://github.com/mahindra27" target="_blank" rel="noopener noreferrer" aria-label="Mahindra Prasad on GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/mahindra-prasad-4b32b02ba" target="_blank" rel="noopener noreferrer" aria-label="Mahindra Prasad on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </span>
             </div>
         </div>
     </footer>
 
-    <!-- WhatsApp Floating Button -->
-    <a href="https://wa.me/60166363775" class="whatsapp-float" title="Chat with us on WhatsApp" target="_blank" 
-       rel="noopener noreferrer" aria-label="WhatsApp us">
+    <!-- WhatsApp floating button (desktop / tablet) -->
+    <a href="{{ wa_link }}" class="ak-wa-float" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
         <i class="fab fa-whatsapp"></i>
     </a>
 
-    <!-- Bootstrap Bundle JS (includes Popper) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-
-    <!-- AOS JS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-
-    <!-- Custom JS -->
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <!-- Quick actions (phones) -->
+    <nav class="ak-actionbar" aria-label="Quick actions">
+        <a href="{{ phone_link }}"><i class="fas fa-phone"></i>Call</a>
+        <a href="{{ wa_link }}" class="is-primary" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+        <a href="{{ directions_link }}" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right"></i>Directions</a>
+    </nav>
 
     <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-in-out',
-            once: true,
-            offset: 50
-        });
+    (function () {
+        // ---- Navbar: shadow on scroll ----
+        var nav = document.getElementById('akNav');
+        var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 20); };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
 
-        // Hide preloader when page loads (backup to CSS animation)
-        window.addEventListener('load', function() {
-            const preloader = document.querySelector('.preloader');
-            if (preloader) {
-                preloader.style.display = 'none';
-            }
-        });
+        // ---- Mobile menu ----
+        var toggle = nav.querySelector('.ak-nav__toggle');
+        var menu = document.getElementById('akMobileMenu');
+        function setMenu(open) {
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            menu.classList.toggle('is-open', open);
+            nav.classList.toggle('is-menu-open', open);
+            document.body.classList.toggle('ak-no-scroll', open);
+            if (open) { menu.removeAttribute('inert'); } else { menu.setAttribute('inert', ''); }
+        }
+        toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+        window.matchMedia('(min-width: 992px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
 
-        // Service Worker for PWA support (optional)
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function() {
-                navigator.serviceWorker.register('/static/js/sw.js').catch(function(err) {
-                    console.log('ServiceWorker registration failed: ', err);
+        // ---- Reveal on scroll ----
+        var revealEls = document.querySelectorAll('[data-reveal]');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if ('IntersectionObserver' in window && !reduce) {
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
                 });
-            });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            revealEls.forEach(function (el) { io.observe(el); });
+        } else {
+            revealEls.forEach(function (el) { el.classList.add('is-visible'); });
         }
 
-        // Navbar color change on scroll
-        const navbar = document.querySelector('.navbar-custom');
-        if (navbar) {
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 80) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            });
+        // ---- Open now / closed (Kuala Lumpur time, 7 AM to 4 PM daily) ----
+        var statusEls = document.querySelectorAll('[data-open-status]');
+        if (statusEls.length) {
+            try {
+                var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+                var get = function (t) { return parseInt(parts.find(function (p) { return p.type === t; }).value, 10); };
+                var mins = get('hour') * 60 + get('minute');
+                var open = mins >= 7 * 60 && mins < 16 * 60;
+                statusEls.forEach(function (el) {
+                    el.classList.add(open ? 'is-open' : 'is-closed');
+                    el.textContent = open ? 'Open now' : 'Closed now, opens 7 AM';
+                });
+            } catch (err) { /* very old browser: just hide the pill */ }
         }
+    })();
+
+    // Remove the old service worker and its cached pages so visitors always get the latest site
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then(function (regs) {
+            regs.forEach(function (r) { r.unregister(); });
+        }).catch(function () {});
+    }
+    if (window.caches) {
+        caches.keys().then(function (keys) {
+            keys.forEach(function (k) { if (k.indexOf('segambut-akka') === 0) caches.delete(k); });
+        }).catch(function () {});
+    }
     </script>
 
     {% block scripts %}{% endblock %}
