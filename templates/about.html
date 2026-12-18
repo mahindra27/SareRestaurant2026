@@ -5,6 +5,7 @@
     ('When are you open?', 'Segambut: every day, 7:00 AM to 4:00 PM. Jalan Ipoh: Wednesday to Monday, 7:00 AM to 9:30 PM (closed on Tuesday).'),
     ('Where are you located?', 'We have two branches in Kuala Lumpur. Segambut: Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur. Jalan Ipoh: B-03-13A, Viva Residence, Off Jalan Suppiah Pillay, Jalan Ipoh, 51200 Kuala Lumpur.'),
     ('Do you serve pork?', 'No. All our food is pork-free. We are not halal-certified yet.'),
+    ('Is the menu the same at both branches?', 'Mostly. Segambut is our main branch. Our Jalan Ipoh branch also serves goreng-goreng (fried snacks). WhatsApp us to ask what is available today.'),
     ('Do you have vegetarian options?', 'Yes, most of our dishes are vegetarian, including our thosai, idli, vadai and side dishes. Look for the green Vegetarian label on our menu.'),
     ('Is there parking?', 'Yes. Segambut has free roadside parking. At Jalan Ipoh, parking is usually free, but some spots need a DBKL parking ticket.'),
     ('What payment methods do you accept?', 'Cash and DuitNow QR. Card payments are coming soon.'),
@@ -56,6 +57,12 @@
     /* Contact cards */
     .about-branches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
     .about-branch { display: flex; flex-direction: column; border-radius: var(--ak-radius); overflow: hidden; background: #fff; border: 1px solid var(--ak-line); box-shadow: var(--ak-shadow); }
+    .about-branch--main { border: 2px solid var(--ak-turmeric); box-shadow: 0 30px 60px -26px rgba(232, 111, 36, 0.55); }
+    .about-branch__badge {
+        align-self: flex-start; display: inline-flex; align-items: center; gap: 0.4rem;
+        padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+        background: linear-gradient(135deg, var(--ak-turmeric), var(--ak-saffron)); color: #2A1208;
+    }
     .about-branch__body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
     .about-branch h3 { margin: 0 0 0.25rem; font-size: 1.6rem; color: var(--ak-maroon-deep); }
     .about-branch p { margin: 0; color: var(--ak-ink); }
@@ -133,7 +140,7 @@
         <span class="ak-eyebrow">About us</span>
         <h1>Food that <em>comforts the soul</em></h1>
         <p>The story of Akka, her village recipes, and the Segambut kitchen that has fed Kuala Lumpur since 1975.</p>
-        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
+        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}{% if b.main %} (main){% endif %}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
     </div>
 </section>
 
@@ -177,9 +184,9 @@
 
             <div class="about-branches">
                 {% for b in branches %}
-                <article class="about-branch" data-reveal style="--d:{{ loop.index0 }}" aria-labelledby="branch-{{ b.id }}">
+                <article class="about-branch{% if b.main %} about-branch--main{% endif %}" data-reveal style="--d:{{ loop.index0 }}" aria-labelledby="branch-{{ b.id }}">
                     <div class="about-branch__body">
-                        <span class="about-card__label">{% if loop.first %}Main restaurant{% else %}Branch{% endif %}</span>
+                        {% if b.main %}<span class="about-branch__badge"><i class="fas fa-star"></i> Main branch &middot; Since 1975</span>{% else %}<span class="about-card__label">Branch</span>{% endif %}
                         <h3 id="branch-{{ b.id }}">{{ b.name }}</h3>
                         <p><i class="fas fa-location-dot"></i>{{ b.address }}</p>
                         <p><i class="far fa-clock"></i>{{ b.hours_text }}</p>

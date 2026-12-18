@@ -66,6 +66,9 @@
     .menu-diet { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
     .menu-diet li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--ak-line); font-weight: 700; font-size: 0.9rem; color: var(--ak-maroon-deep); }
     .menu-diet i { color: #17904A; }
+    .menu-branch-note { display: flex; gap: 0.8rem; align-items: flex-start; max-width: 760px; margin: -0.75rem auto 2.5rem; padding: 1rem 1.25rem; border-radius: var(--ak-radius-sm); background: var(--ak-sand); color: var(--ak-ink); font-size: 0.95rem; }
+    .menu-branch-note i { color: var(--ak-saffron); margin-top: 0.2rem; }
+    .menu-branch-note a { color: var(--ak-maroon); font-weight: 700; }
     .menu-item--popular { border-color: rgba(244, 169, 27, 0.6); background: linear-gradient(180deg, #FFFDF8, #FFF6E6); }
 
     @media (max-width: 767px) {
@@ -144,7 +147,7 @@
         <span class="ak-eyebrow">Since 1975</span>
         <h1>Our <em>Menu</em></h1>
         <p>Authentic South Indian favourites, cooked fresh every morning from Akka's original recipes.</p>
-        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
+        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}{% if b.main %} (main){% endif %}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
     </div>
 </section>
 
@@ -164,6 +167,10 @@
             <li><i class="fas fa-ban"></i> Pork-free</li>
             <li><i class="fas fa-leaf"></i> Most dishes vegetarian</li>
         </ul>
+        <p class="menu-branch-note" data-reveal>
+            <i class="fas fa-store"></i>
+            <span>Menu may vary by branch. Our <strong>Jalan Ipoh</strong> branch also serves <strong>goreng-goreng</strong> (fried snacks). <a href="https://wa.me/60166363775" target="_blank" rel="noopener">WhatsApp us</a> to ask what's available today at <strong>Segambut</strong> (main branch) or Jalan Ipoh.</span>
+        </p>
         {% for cat in menu_categories %}
         <section class="menu-cat" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-title">
             <header class="menu-cat__head" data-reveal>
