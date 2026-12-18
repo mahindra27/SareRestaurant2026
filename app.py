@@ -11,8 +11,8 @@ SITE_LINKS = {
     'tiktok_url': 'https://www.tiktok.com/@akka.curry.house4',
     'facebook_url': '',
     'instagram_url': '',
-    # Google Maps listing: used for "Read our Google reviews"
-    'google_reviews_url': 'https://www.google.com/maps/search/?api=1&query=Segambut+Akka+Curry+House+Kuala+Lumpur',
+    # Google listing with reviews: used for "Read our Google reviews"
+    'google_reviews_url': 'https://www.google.com/search?q=akka+curry+house+segambut',
     # Paste the "Write a review" link from Google Business Profile here to show that button
     'google_write_review_url': '',
 }

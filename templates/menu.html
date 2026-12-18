@@ -62,6 +62,10 @@
         letter-spacing: 0.06em; text-transform: uppercase;
         background: linear-gradient(135deg, var(--ak-turmeric), var(--ak-saffron)); color: #2A1208;
     }
+    .menu-badge--veg { background: #E3F4E8; color: #17643A; }
+    .menu-diet { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .menu-diet li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1rem; border-radius: 999px; background: #fff; border: 1px solid var(--ak-line); font-weight: 700; font-size: 0.9rem; color: var(--ak-maroon-deep); }
+    .menu-diet i { color: #17904A; }
     .menu-item--popular { border-color: rgba(244, 169, 27, 0.6); background: linear-gradient(180deg, #FFFDF8, #FFF6E6); }
 
     @media (max-width: 767px) {
@@ -85,28 +89,29 @@
 
 {% block content %}
 {#
-    To edit the menu, change this list. Set popular=True to show the "Popular" badge.
+    To edit the menu, change this list. Set popular=True to show the "Popular" badge,
+    and veg=True to show the green "Vegetarian" label.
 #}
 {% set menu_categories = [
     {
         'id': 'thosai', 'emoji': '🥞', 'title': 'Thosai & Dosai',
         'blurb': 'Crisp, golden and made to order.',
         'items': [
-            {'name': 'Plain Thosai', 'desc': 'Crispy rice and lentil crepe'},
-            {'name': 'Masala Thosai', 'desc': 'Filled with spiced potato masala', 'popular': True},
+            {'name': 'Plain Thosai', 'desc': 'Crispy rice and lentil crepe', 'veg': True},
+            {'name': 'Masala Thosai', 'desc': 'Filled with spiced potato masala', 'veg': True, 'popular': True},
             {'name': 'Egg Thosai', 'desc': 'Crispy thosai with egg topping'},
-            {'name': 'Cheese Thosai', 'desc': 'Loaded with melted cheese'},
-            {'name': 'Paper Thosai', 'desc': 'Extra large and crispy'},
-            {'name': 'Rava Thosai', 'desc': 'Semolina crispy dosa'},
+            {'name': 'Cheese Thosai', 'desc': 'Loaded with melted cheese', 'veg': True},
+            {'name': 'Paper Thosai', 'desc': 'Extra large and crispy', 'veg': True},
+            {'name': 'Rava Thosai', 'desc': 'Semolina crispy dosa', 'veg': True},
         ]
     },
     {
         'id': 'idli', 'emoji': '🍘', 'title': 'Idli & Vadai',
         'blurb': 'Soft, steamed and served with sambar and chutney.',
         'items': [
-            {'name': 'Idli (2 pieces)', 'desc': 'Steamed rice cakes with sambar & chutney'},
-            {'name': 'Vadai (2 pieces)', 'desc': 'Crispy lentil donuts'},
-            {'name': 'Idli Vadai Combo', 'desc': '1 idli + 1 vadai with sambar & chutney'},
+            {'name': 'Idli (2 pieces)', 'desc': 'Steamed rice cakes with sambar & chutney', 'veg': True},
+            {'name': 'Vadai (2 pieces)', 'desc': 'Crispy lentil donuts', 'veg': True},
+            {'name': 'Idli Vadai Combo', 'desc': '1 idli + 1 vadai with sambar & chutney', 'veg': True},
         ]
     },
     {
@@ -125,10 +130,10 @@
         'id': 'sides', 'emoji': '🥘', 'title': 'Side Dishes',
         'blurb': 'The perfect partners for any meal.',
         'items': [
-            {'name': 'Papadam', 'desc': 'Crispy lentil crackers'},
-            {'name': 'Sambar', 'desc': 'Lentil and vegetable stew'},
-            {'name': 'Rasam', 'desc': 'Spicy tamarind soup'},
-            {'name': 'Curd Rice', 'desc': 'Cooling yogurt rice'},
+            {'name': 'Papadam', 'desc': 'Crispy lentil crackers', 'veg': True},
+            {'name': 'Sambar', 'desc': 'Lentil and vegetable stew', 'veg': True},
+            {'name': 'Rasam', 'desc': 'Spicy tamarind soup', 'veg': True},
+            {'name': 'Curd Rice', 'desc': 'Cooling yogurt rice', 'veg': True},
         ]
     },
 ] %}
@@ -155,6 +160,11 @@
     </nav>
 
     <div class="ak-container menu-body">
+        <ul class="menu-diet" data-reveal aria-label="Dietary information">
+            <li><i class="fas fa-circle-check"></i> Halal</li>
+            <li><i class="fas fa-ban"></i> Pork-free</li>
+            <li><i class="fas fa-leaf"></i> Most dishes vegetarian</li>
+        </ul>
         {% for cat in menu_categories %}
         <section class="menu-cat" id="{{ cat.id }}" aria-labelledby="{{ cat.id }}-title">
             <header class="menu-cat__head" data-reveal>
@@ -173,6 +183,7 @@
                         <h3 class="menu-item__name">
                             {{ item.name }}
                             {% if item.popular %}<span class="menu-badge"><i class="fas fa-star"></i> Popular</span>{% endif %}
+                            {% if item.veg %}<span class="menu-badge menu-badge--veg"><i class="fas fa-leaf"></i> Vegetarian</span>{% endif %}
                         </h3>
                         <div class="menu-item__desc">{{ item.desc }}</div>
                     </div>
