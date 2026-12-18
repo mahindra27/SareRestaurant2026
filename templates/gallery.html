@@ -1,5 +1,6 @@
 {% extends "layout.html" %}
 {% set active_page = 'gallery' %}
+{% set photo_count = 20 %}
 
 {% block title %}Gallery | Segambut Akka Curry House{% endblock %}
 
@@ -63,7 +64,8 @@
     .gal-lightbox__hint { position: absolute; bottom: max(1.25rem, env(safe-area-inset-bottom)); left: 0; right: 0; text-align: center; font-size: 0.85rem; color: rgba(255, 255, 255, 0.55); z-index: 10; }
 
     /* Video */
-    .gal-video { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-top: clamp(4rem, 9vw, 6rem); }
+    .gal-video { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; margin-bottom: clamp(3rem, 7vw, 5rem); }
+    .gal-photos-title { margin-bottom: clamp(1.25rem, 3vw, 2rem); }
     .gal-video__frame {
         position: relative; aspect-ratio: 16 / 9; border-radius: var(--ak-radius); overflow: hidden;
         background: #000; box-shadow: var(--ak-shadow-lg);
@@ -85,7 +87,6 @@
 {% endblock %}
 
 {% block content %}
-{% set photo_count = 20 %}
 
 <section class="ak-page-hero">
     <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices2.jpg') }}');" aria-hidden="true"></div>
@@ -98,6 +99,24 @@
 
 <div class="ak-sheet">
     <div class="ak-container gal-body">
+        <section class="gal-video">
+            <div data-reveal>
+                <span class="ak-eyebrow">Watch</span>
+                <h2 class="ak-h2">Our story, <em>on video</em></h2>
+                <p class="ak-lead">Step inside our kitchen and meet the family keeping Akka's recipes alive after 50 years.</p>
+                <a href="https://www.youtube.com/watch?v=24paRm7GU1o" class="ak-btn ak-btn--outline" target="_blank" rel="noopener">
+                    <i class="fab fa-youtube"></i> Watch on YouTube
+                </a>
+            </div>
+            <div class="gal-video__frame" data-reveal style="--d:1">
+                <button type="button" class="gal-video__poster" id="videoPoster" aria-label="Play video: Segambut Akka Curry House, our story">
+                    <img src="https://i.ytimg.com/vi/24paRm7GU1o/hqdefault.jpg" alt="" width="480" height="360" fetchpriority="high" />
+                    <span class="gal-video__play"><i class="fas fa-play"></i></span>
+                </button>
+            </div>
+        </section>
+
+        <h2 class="ak-h2 gal-photos-title" data-reveal>Photos from <em>our kitchen</em></h2>
         <div class="gal-grid">
             {% for i in range(1, photo_count + 1) %}
             <button type="button"
@@ -110,23 +129,6 @@
             </button>
             {% endfor %}
         </div>
-
-        <section class="gal-video">
-            <div data-reveal>
-                <span class="ak-eyebrow">Watch</span>
-                <h2 class="ak-h2">Our story, <em>on video</em></h2>
-                <p class="ak-lead">Step inside our kitchen and meet the family keeping Akka's recipes alive after 50 years.</p>
-                <a href="https://www.youtube.com/watch?v=24paRm7GU1o" class="ak-btn ak-btn--outline" target="_blank" rel="noopener">
-                    <i class="fab fa-youtube"></i> Watch on YouTube
-                </a>
-            </div>
-            <div class="gal-video__frame" data-reveal style="--d:1">
-                <button type="button" class="gal-video__poster" id="videoPoster" aria-label="Play video: Segambut Akka Curry House, our story">
-                    <img src="https://i.ytimg.com/vi/24paRm7GU1o/hqdefault.jpg" alt="" loading="lazy" />
-                    <span class="gal-video__play"><i class="fas fa-play"></i></span>
-                </button>
-            </div>
-        </section>
     </div>
 </div>
 
