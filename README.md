@@ -97,10 +97,14 @@ Python 3, Flask 3, Frozen-Flask, Jinja2, Swiper 11 (gallery viewer), Font Awesom
 
 ## Restaurant contact
 
-**Segambut Akka Curry House**
-- Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur
-- +60 16-636 3775
-- Daily: 7:00 AM – 4:00 PM
+**Segambut Akka Curry House**, +60 16-636 3775
+
+| Branch | Address | Hours |
+|--------|---------|-------|
+| Segambut | Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur | Daily, 7:00 AM – 4:00 PM |
+| Jalan Ipoh | B-03-13A, Viva Residence, Off Jalan Suppiah Pillay, Jalan Ipoh, 51200 Kuala Lumpur | 7:00 AM – 9:30 PM, closed Tuesday |
+
+Branch details (address, hours, phone) are kept in one place: `BRANCHES` in `app.py`.
 
 ## Developer
 

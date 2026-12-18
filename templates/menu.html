@@ -144,7 +144,7 @@
         <span class="ak-eyebrow">Since 1975</span>
         <h1>Our <em>Menu</em></h1>
         <p>Authentic South Indian favourites, cooked fresh every morning from Akka's original recipes.</p>
-        <div class="ak-page-hero__status"><span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span><span data-open-status></span></div>
+        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
     </div>
 </section>
 

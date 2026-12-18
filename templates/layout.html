@@ -9,7 +9,7 @@
     <title>{% block title %}Segambut Akka Curry House{% endblock %}</title>
 
     <!-- SEO Meta -->
-    <meta name="description" content="{% block description %}Segambut Akka Curry House has served authentic South Indian food in Kuala Lumpur since 1975. Thosai, idli, vadai, teh tarik and more, open daily 7 AM to 4 PM.{% endblock %}" />
+    <meta name="description" content="{% block description %}Segambut Akka Curry House has served authentic South Indian food in Kuala Lumpur since 1975. Thosai, idli, vadai, teh tarik and more, in Segambut and Jalan Ipoh.{% endblock %}" />
     <meta name="author" content="Segambut Akka Curry House" />
     {% block robots %}<meta name="robots" content="index, follow" />
     <link rel="canonical" href="{{ request.base_url }}" />{% endblock %}
@@ -249,6 +249,7 @@
         .ak-mobile-menu .ak-btn { width: 100%; margin-bottom: 0.75rem; }
         .ak-mobile-menu__meta { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--ak-radius-sm); background: rgba(255, 255, 255, 0.06); font-size: 0.92rem; color: rgba(255, 255, 255, 0.75); }
         .ak-mobile-menu__meta div + div { margin-top: 0.4rem; }
+        .ak-mobile-menu__meta + .ak-mobile-menu__meta { margin-top: 0.75rem; }
         body.ak-no-scroll { overflow: hidden; }
 
         @media (max-width: 991px) {
@@ -320,37 +321,41 @@
 
     {% block head %}{% endblock %}
 
-    <!-- Structured data so Google can show hours, phone and address -->
+    <!-- Structured data so Google can show hours, phone and address for each branch -->
+    {% set same_as = [tiktok_url, facebook_url, instagram_url] | select | list %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "name": "Segambut Akka Curry House",
-        "@id": "{{ url_for('index', _external=True) }}#restaurant",
-        "image": ["{{ share_image }}", "{{ url_for('static', filename='images/logo.jpg', _external=True) }}"],
-        "logo": "{{ url_for('static', filename='images/logo.jpg', _external=True) }}",
-        "url": "{{ url_for('index', _external=True) }}",
-        "hasMenu": "{{ url_for('menu', _external=True) }}",
-        "telephone": "+60166363775",
-        "servesCuisine": ["South Indian", "Malaysian Indian"],
-        "foundingDate": "1975",
-        "currenciesAccepted": "MYR",
-        "paymentAccepted": "Cash, DuitNow QR",
-        {% set same_as = [tiktok_url, facebook_url, instagram_url] | select | list %}
-        {% if same_as %}"sameAs": {{ same_as | tojson }},{% endif %}
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Jalan Batu Estate, Kawasan Perusahaan Segambut",
-            "addressLocality": "Kuala Lumpur",
-            "postalCode": "51200",
-            "addressCountry": "MY"
-        },
-        "openingHoursSpecification": [{
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-            "opens": "07:00",
-            "closes": "16:00"
-        }]
+        "@graph": [{% for b in branches %}
+        {
+            "@type": "Restaurant",
+            "@id": "{{ url_for('index', _external=True) }}#{{ b.id }}",
+            "name": {{ ('Segambut Akka Curry House' if loop.first else 'Segambut Akka Curry House (' ~ b.name ~ ' branch)') | tojson }},
+            "image": ["{{ share_image }}", "{{ url_for('static', filename='images/logo.jpg', _external=True) }}"],
+            "logo": "{{ url_for('static', filename='images/logo.jpg', _external=True) }}",
+            "url": "{{ url_for('about', _external=True) }}",
+            "hasMenu": "{{ url_for('menu', _external=True) }}",
+            {% if b.phone_e164 %}"telephone": "{{ b.phone_e164 }}",{% endif %}
+            "servesCuisine": ["South Indian", "Malaysian Indian"],
+            {% if loop.first %}"foundingDate": "1975",{% endif %}
+            "currenciesAccepted": "MYR",
+            "paymentAccepted": "Cash, DuitNow QR",
+            {% if same_as %}"sameAs": {{ same_as | tojson }},{% endif %}
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": {{ b.street | tojson }},
+                "addressLocality": {{ b.city | tojson }},
+                "postalCode": "{{ b.postcode }}",
+                "addressCountry": "MY"
+            },
+            "openingHoursSpecification": [{
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": {{ b.open_days | tojson }},
+                "opens": "{{ b.opens }}",
+                "closes": "{{ b.closes }}"
+            }]
+        }{% if not loop.last %},{% endif %}{% endfor %}
+        ]
     }
     </script>
 </head>
@@ -359,8 +364,8 @@
     {% set wa_link = 'https://wa.me/60166363775' %}
     {% set phone_display = '+60 16-636 3775' %}
     {% set phone_link = 'tel:+60166363775' %}
-    {% set directions_link = 'https://www.google.com/maps/dir/?api=1&destination=Segambut+Akka+Curry+House+Jalan+Batu+Estate+51200+Kuala+Lumpur' %}
-    {# Social links (TikTok, Facebook, Instagram) live in SITE_LINKS in app.py. Empty = hidden. #}
+    {% set directions_link = branches[0].directions_url %}
+    {# Social links (SITE_LINKS) and branch addresses/hours (BRANCHES) live in app.py. #}
 
     {% set nav_items = [
         ('index', 'Home', 'fa-house'),
@@ -393,8 +398,6 @@
                 </ul>
             </nav>
 
-            <span class="ak-nav__status" data-open-status></span>
-
             <a href="{{ wa_link }}" class="ak-btn ak-btn--primary ak-nav__cta" target="_blank" rel="noopener">
                 <i class="fab fa-whatsapp"></i> Order now
             </a>
@@ -418,10 +421,13 @@
         </ul>
         <a href="{{ wa_link }}" class="ak-btn ak-btn--wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order on WhatsApp</a>
         <a href="{{ phone_link }}" class="ak-btn ak-btn--ghost"><i class="fas fa-phone"></i> Call {{ phone_display }}</a>
+        {% for b in branches %}
         <div class="ak-mobile-menu__meta">
-            <div><i class="far fa-clock" style="margin-right:.5rem"></i>Open daily, 7:00 AM to 4:00 PM &nbsp;<span data-open-status></span></div>
-            <div><i class="fas fa-location-dot" style="margin-right:.5rem"></i>Jalan Batu Estate, Segambut, Kuala Lumpur</div>
+            <div><strong style="color:#fff">{{ b.name }}</strong> &nbsp;<span data-open-status="{{ b.id }}"></span></div>
+            <div><i class="far fa-clock" style="margin-right:.5rem"></i>{{ b.hours_text }}</div>
+            <div><a href="{{ b.directions_url }}" target="_blank" rel="noopener" style="color:inherit"><i class="fas fa-location-dot" style="margin-right:.5rem"></i>{{ b.address }}</a></div>
         </div>
+        {% endfor %}
     </div>
 
     <main id="main" role="main">
@@ -448,18 +454,15 @@
                     </div>
                 </div>
 
+                {% for b in branches %}
                 <div>
-                    <h3>Visit us</h3>
-                    <p>Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur</p>
-                    <p><a href="{{ directions_link }}" target="_blank" rel="noopener">Get directions <i class="fas fa-arrow-right" style="margin-left:.25rem"></i></a></p>
+                    <h3>{{ b.name }} branch</h3>
+                    <p>{{ b.address }}</p>
+                    <p><strong style="color:#fff;">{{ b.hours_text }}</strong><br><span data-open-status="{{ b.id }}"></span></p>
+                    {% if b.phone_display %}<p><a href="tel:{{ b.phone_e164 }}"><i class="fas fa-phone" style="margin-right:.5rem"></i>{{ b.phone_display }}</a></p>{% endif %}
+                    <p><a href="{{ b.directions_url }}" target="_blank" rel="noopener">Get directions <i class="fas fa-arrow-right" style="margin-left:.25rem"></i></a></p>
                 </div>
-
-                <div>
-                    <h3>Hours &amp; contact</h3>
-                    <p>Open daily<br><strong style="color:#fff;">7:00 AM to 4:00 PM</strong></p>
-                    <p><span data-open-status></span></p>
-                    <p><a href="{{ phone_link }}"><i class="fas fa-phone" style="margin-right:.5rem"></i>{{ phone_display }}</a></p>
-                </div>
+                {% endfor %}
 
                 <div>
                     <h3>Explore</h3>
@@ -531,17 +534,42 @@
             revealEls.forEach(function (el) { el.classList.add('is-visible'); });
         }
 
-        // ---- Open now / closed (Kuala Lumpur time, 7 AM to 4 PM daily) ----
+        // ---- Open now / closed, per branch (Kuala Lumpur time; hours from BRANCHES in app.py) ----
+        // <span data-open-status="jalan-ipoh"> shows that branch; an empty value means the first branch.
+        var HOURS = {{ branch_hours | tojson }};
+        var DEFAULT_BRANCH = {{ branches[0].id | tojson }};
+        var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         var statusEls = document.querySelectorAll('[data-open-status]');
         if (statusEls.length) {
             try {
-                var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
-                var get = function (t) { return parseInt(parts.find(function (p) { return p.type === t; }).value, 10); };
-                var mins = get('hour') * 60 + get('minute');
-                var open = mins >= 7 * 60 && mins < 16 * 60;
+                var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+                var part = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+                var today = DAYS.indexOf(part('weekday'));
+                var mins = parseInt(part('hour'), 10) * 60 + parseInt(part('minute'), 10);
+                var toMins = function (hhmm) { var s = hhmm.split(':'); return +s[0] * 60 + +s[1]; };
+                var label = function (hhmm) {
+                    var s = hhmm.split(':'), h = +s[0], m = s[1];
+                    return ((h % 12) || 12) + (m === '00' ? '' : ':' + m) + (h < 12 ? ' AM' : ' PM');
+                };
                 statusEls.forEach(function (el) {
+                    var b = HOURS[el.getAttribute('data-open-status') || DEFAULT_BRANCH];
+                    if (!b) return;
+                    var openToday = b.closed.indexOf(today) === -1;
+                    var open = openToday && mins >= toMins(b.opens) && mins < toMins(b.closes);
+                    var text;
+                    if (open) {
+                        text = 'Open now, until ' + label(b.closes);
+                    } else if (openToday && mins < toMins(b.opens)) {
+                        text = 'Closed now, opens ' + label(b.opens);
+                    } else {
+                        // Find the next day this branch opens
+                        var ahead = 1;
+                        while (ahead < 7 && b.closed.indexOf((today + ahead) % 7) !== -1) ahead++;
+                        var when = ahead === 1 ? 'tomorrow' : DAYS[(today + ahead) % 7];
+                        text = (openToday ? 'Closed now' : 'Closed today') + ', opens ' + when + ' ' + label(b.opens);
+                    }
                     el.classList.add(open ? 'is-open' : 'is-closed');
-                    el.textContent = open ? 'Open now, until 4 PM' : 'Closed now, opens 7 AM';
+                    el.textContent = text;
                 });
             } catch (err) { /* very old browser: just hide the pill */ }
         }

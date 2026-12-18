@@ -2,18 +2,18 @@
 {% set active_page = 'about' %}
 {# FAQ: shown on the page and sent to Google as FAQPage data. Only add answers the owner has confirmed. #}
 {% set faqs = [
-    ('When are you open?', 'Every day, from 7:00 AM to 4:00 PM.'),
-    ('Where are you located?', 'Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur. Use the Directions button to open the route in Google Maps.'),
+    ('When are you open?', 'Segambut: every day, 7:00 AM to 4:00 PM. Jalan Ipoh: Wednesday to Monday, 7:00 AM to 9:30 PM (closed on Tuesday).'),
+    ('Where are you located?', 'We have two branches in Kuala Lumpur. Segambut: Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur. Jalan Ipoh: B-03-13A, Viva Residence, Off Jalan Suppiah Pillay, Jalan Ipoh, 51200 Kuala Lumpur.'),
     ('Is your food halal?', 'Yes. Our food is halal and pork-free.'),
     ('Do you have vegetarian options?', 'Yes, most of our dishes are vegetarian, including our thosai, idli, vadai and side dishes. Look for the green Vegetarian label on our menu.'),
-    ('Is there parking?', 'Yes, there is free roadside parking.'),
+    ('Is there parking?', 'Yes. Our Segambut restaurant has free roadside parking.'),
     ('What payment methods do you accept?', 'Cash and DuitNow QR. Card payments are coming soon.'),
     ('Can I order ahead?', 'Yes. Send us a WhatsApp message or call +60 16-636 3775 and tell us what you would like.'),
     ('How long has Akka Curry House been open?', 'Since 1975. We still cook from Akka\'s original Tamil Nadu recipes.'),
 ] %}
 
 {% block title %}About | Segambut Akka Curry House{% endblock %}
-{% block description %}Since 1975, Akka's Tamil Nadu recipes in Segambut, KL. Our story, address, opening hours (daily 7 AM to 4 PM), payment options, FAQs and directions.{% endblock %}
+{% block description %}Since 1975, Akka's Tamil Nadu recipes in Segambut, KL. Our story, both branches (Segambut and Jalan Ipoh), opening hours, payment options, FAQs and directions.{% endblock %}
 
 {% block head %}
 <style>
@@ -54,7 +54,20 @@
     .about-quote cite { display: block; margin-top: 1rem; font-style: normal; color: var(--ak-turmeric); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.85rem; }
 
     /* Contact cards */
-    .about-contact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.5rem; }
+    .about-branches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+    .about-branch { display: flex; flex-direction: column; border-radius: var(--ak-radius); overflow: hidden; background: #fff; border: 1px solid var(--ak-line); box-shadow: var(--ak-shadow); }
+    .about-branch__body { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .about-branch h3 { margin: 0 0 0.25rem; font-size: 1.6rem; color: var(--ak-maroon-deep); }
+    .about-branch p { margin: 0; color: var(--ak-ink); }
+    .about-branch p i { width: 1.4rem; color: var(--ak-saffron); }
+    .about-branch p a { color: var(--ak-maroon); font-weight: 700; }
+    .about-branch .ak-btn { margin-top: 0.75rem; align-self: flex-start; }
+    .about-branch [data-open-status].is-open { color: #17904A; }
+    .about-branch [data-open-status].is-closed { color: #B3261E; }
+    .about-branch__map { margin-top: auto; border-top: 1px solid var(--ak-line); }
+    .about-branch__map iframe { display: block; width: 100%; height: clamp(240px, 30vw, 320px); border: 0; }
+    @media (max-width: 767px) { .about-branches { grid-template-columns: 1fr; } .about-branch .ak-btn { align-self: stretch; } }
+    .about-contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.25rem; }
     .about-card {
         display: flex; flex-direction: column; gap: 0.35rem; padding: 1.5rem; border-radius: var(--ak-radius);
         background: #fff; border: 1px solid var(--ak-line); box-shadow: var(--ak-shadow);
@@ -72,7 +85,7 @@
     .about-card__link { margin-top: auto; padding-top: 0.75rem; font-weight: 700; font-size: 0.9rem; color: var(--ak-saffron); }
     .about-card [data-open-status].is-open { color: #17904A; }
     .about-card [data-open-status].is-closed { color: #B3261E; }
-    @media (max-width: 991px) { .about-contact { grid-template-columns: repeat(2, 1fr); } }
+
     @media (max-width: 480px) {
         .about-contact { grid-template-columns: 1fr; gap: 0.75rem; }
         .about-card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 1rem; padding: 1.1rem 1.2rem; }
@@ -81,11 +94,6 @@
         .about-card__link { display: none; }
     }
 
-    /* Map */
-    .about-map { margin-top: 1.25rem; border-radius: var(--ak-radius); overflow: hidden; box-shadow: var(--ak-shadow-lg); border: 1px solid var(--ak-line); position: relative; }
-    .about-map iframe { display: block; width: 100%; height: clamp(300px, 45vw, 460px); border: 0; filter: saturate(0.9); }
-    .about-map__btn { position: absolute; right: 1rem; bottom: 1rem; }
-    @media (max-width: 575px) { .about-map__btn { left: 1rem; right: 1rem; } .about-map__btn .ak-btn { width: 100%; } }
 
     /* Credit */
     .about-credit { margin-top: 3rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.85rem; color: var(--ak-muted); }
@@ -125,7 +133,7 @@
         <span class="ak-eyebrow">About us</span>
         <h1>Food that <em>comforts the soul</em></h1>
         <p>The story of Akka, her village recipes, and the Segambut kitchen that has fed Kuala Lumpur since 1975.</p>
-        <div class="ak-page-hero__status"><span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span><span data-open-status></span></div>
+        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
     </div>
 </section>
 
@@ -167,17 +175,30 @@
                 <h2 class="ak-h2" id="visit-title">Come and <em>visit us</em></h2>
             </div>
 
-            <div class="about-contact">
-                <a class="about-card" href="https://www.google.com/maps/dir/?api=1&destination=Segambut+Akka+Curry+House+Jalan+Batu+Estate+51200+Kuala+Lumpur" target="_blank" rel="noopener" data-reveal>
-                    <span class="about-card__icon"><i class="fas fa-location-dot"></i></span>
-                    <span class="about-card__body">
-                        <span class="about-card__label">Address</span>
-                        <span class="about-card__value">Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur</span>
-                    </span>
-                    <span class="about-card__link">Get directions &rarr;</span>
-                </a>
+            <div class="about-branches">
+                {% for b in branches %}
+                <article class="about-branch" data-reveal style="--d:{{ loop.index0 }}" aria-labelledby="branch-{{ b.id }}">
+                    <div class="about-branch__body">
+                        <span class="about-card__label">{% if loop.first %}Main restaurant{% else %}Branch{% endif %}</span>
+                        <h3 id="branch-{{ b.id }}">{{ b.name }}</h3>
+                        <p><i class="fas fa-location-dot"></i>{{ b.address }}</p>
+                        <p><i class="far fa-clock"></i>{{ b.hours_text }}</p>
+                        <p><span data-open-status="{{ b.id }}"></span></p>
+                        {% if b.phone_display %}<p><i class="fas fa-phone"></i><a href="tel:{{ b.phone_e164 }}">{{ b.phone_display }}</a></p>{% endif %}
+                        <a href="{{ b.directions_url }}" class="ak-btn ak-btn--primary" target="_blank" rel="noopener">
+                            <i class="fas fa-diamond-turn-right"></i> Directions to {{ b.name }}
+                        </a>
+                    </div>
+                    <div class="about-branch__map">
+                        <iframe src="{{ b.map_embed_url }}" title="Map showing the {{ b.name }} branch of Akka Curry House"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
 
-                <a class="about-card" href="https://wa.me/60166363775" target="_blank" rel="noopener" data-reveal style="--d:1">
+            <div class="about-contact">
+                <a class="about-card" href="https://wa.me/60166363775" target="_blank" rel="noopener" data-reveal>
                     <span class="about-card__icon about-card__icon--wa"><i class="fab fa-whatsapp"></i></span>
                     <span class="about-card__body">
                         <span class="about-card__label">WhatsApp</span>
@@ -186,7 +207,7 @@
                     <span class="about-card__link">Start a chat &rarr;</span>
                 </a>
 
-                <a class="about-card" href="tel:+60166363775" data-reveal style="--d:2">
+                <a class="about-card" href="tel:+60166363775" data-reveal style="--d:1">
                     <span class="about-card__icon"><i class="fas fa-phone"></i></span>
                     <span class="about-card__body">
                         <span class="about-card__label">Phone</span>
@@ -194,29 +215,6 @@
                     </span>
                     <span class="about-card__link">Call us &rarr;</span>
                 </a>
-
-                <div class="about-card" data-reveal style="--d:3">
-                    <span class="about-card__icon"><i class="far fa-clock"></i></span>
-                    <span class="about-card__body">
-                        <span class="about-card__label">Opening hours</span>
-                        <span class="about-card__value">Daily, 7:00 AM to 4:00 PM</span>
-                        <span data-open-status></span>
-                    </span>
-                </div>
-            </div>
-
-            <div class="about-map" data-reveal>
-                <iframe
-                    src="https://www.google.com/maps?q=Segambut+Akka+Curry+House,+Jalan+Batu+Estate,+Kawasan+Perusahaan+Segambut,+51200+Kuala+Lumpur,+Federal+Territory+of+Kuala+Lumpur&output=embed"
-                    title="Map showing Segambut Akka Curry House"
-                    allowfullscreen=""
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
-                <div class="about-map__btn">
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=Segambut+Akka+Curry+House+Jalan+Batu+Estate+51200+Kuala+Lumpur" class="ak-btn ak-btn--primary" target="_blank" rel="noopener">
-                        <i class="fas fa-diamond-turn-right"></i> Open in Google Maps
-                    </a>
-                </div>
             </div>
         </section>
 
