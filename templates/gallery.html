@@ -3,6 +3,7 @@
 {% set photo_count = 20 %}
 
 {% block title %}Gallery | Segambut Akka Curry House{% endblock %}
+{% block description %}Watch our story on video and browse photos of authentic South Indian dishes from Segambut Akka Curry House in Kuala Lumpur.{% endblock %}
 
 {% block head %}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
@@ -89,11 +90,12 @@
 {% block content %}
 
 <section class="ak-page-hero">
-    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices2.jpg') }}');" aria-hidden="true"></div>
+    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices2.webp') }}');" aria-hidden="true"></div>
     <div class="ak-container">
         <span class="ak-eyebrow">Gallery</span>
         <h1>A feast for <em>the eyes</em></h1>
         <p>Explore the rich flavours and vibrant colours of our authentic South Indian dishes. Tap any photo to view it full screen.</p>
+        <div class="ak-page-hero__status"><span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span><span data-open-status></span></div>
     </div>
 </section>
 
@@ -123,7 +125,7 @@
                     class="gal-item{% if i in [1, 10] %} gal-item--big{% elif i in [6, 15] %} gal-item--wide{% endif %}"
                     data-index="{{ loop.index0 }}" data-reveal style="--d:{{ loop.index0 % 4 }}"
                     aria-label="View photo {{ i }} of {{ photo_count }}">
-                <img src="{{ url_for('static', filename='foods/thumbs/food' ~ i ~ '.jpg') }}"
+                <img src="{{ url_for('static', filename='foods/thumbs/food' ~ i ~ '.webp') }}"
                      alt="Dish {{ i }} from Akka Curry House" width="520" height="695"
                      loading="{% if i <= 4 %}eager{% else %}lazy{% endif %}" decoding="async" />
             </button>
@@ -140,7 +142,7 @@
         <div class="swiper-wrapper">
             {% for i in range(1, photo_count + 1) %}
             <div class="swiper-slide">
-                <img src="{{ url_for('static', filename='foods/food' ~ i ~ '.jpg') }}" alt="Dish {{ i }} from Akka Curry House" loading="lazy" decoding="async" />
+                <img src="{{ url_for('static', filename='foods/food' ~ i ~ '.webp') }}" alt="Dish {{ i }} from Akka Curry House" loading="lazy" decoding="async" />
             </div>
             {% endfor %}
         </div>

@@ -1,7 +1,16 @@
 {% extends "layout.html" %}
 {% set active_page = 'about' %}
+{# FAQ: shown on the page and sent to Google as FAQPage data. Only add answers the owner has confirmed. #}
+{% set faqs = [
+    ('When are you open?', 'Every day, from 7:00 AM to 4:00 PM.'),
+    ('Where are you located?', 'Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur. Use the Directions button to open the route in Google Maps.'),
+    ('What payment methods do you accept?', 'Cash and DuitNow QR. Card payments are coming soon.'),
+    ('Can I order ahead?', 'Yes. Send us a WhatsApp message or call +60 16-636 3775 and tell us what you would like.'),
+    ('How long has Akka Curry House been open?', 'Since 1975. We still cook from Akka\'s original Tamil Nadu recipes.'),
+] %}
 
 {% block title %}About | Segambut Akka Curry House{% endblock %}
+{% block description %}Since 1975, Akka's Tamil Nadu recipes in Segambut, KL. Our story, address, opening hours (daily 7 AM to 4 PM), payment options, FAQs and directions.{% endblock %}
 
 {% block head %}
 <style>
@@ -80,16 +89,40 @@
     .about-credit strong { color: var(--ak-maroon-deep); }
     .about-credit a { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--ak-sand); color: var(--ak-maroon-deep); text-decoration: none; transition: background-color 0.2s, color 0.2s; }
     .about-credit a:hover { background: var(--ak-maroon); color: #fff; }
+
+    /* Reviews + FAQ */
+    .about-reviews { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .about-faq { margin-top: clamp(3.5rem, 8vw, 6rem); }
+    .about-faq__list { max-width: 820px; margin: 2rem auto 0; display: grid; gap: 0.75rem; }
+    .about-faq details { background: #fff; border: 1px solid var(--ak-line); border-radius: var(--ak-radius-sm); box-shadow: var(--ak-shadow); }
+    .about-faq summary {
+        list-style: none; cursor: pointer; display: flex; align-items: center; gap: 1rem;
+        min-height: 56px; padding: 1rem 1.25rem; font-weight: 700; color: var(--ak-maroon-deep);
+    }
+    .about-faq summary::-webkit-details-marker { display: none; }
+    .about-faq summary::after { content: "+"; margin-left: auto; font-size: 1.5rem; line-height: 1; color: var(--ak-saffron); transition: transform 0.25s var(--ak-ease); }
+    .about-faq details[open] summary::after { transform: rotate(45deg); }
+    .about-faq details p { margin: 0; padding: 0 1.25rem 1.15rem; color: var(--ak-muted); }
 </style>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{% for q, a in faqs %}
+        {"@type": "Question", "name": {{ q | tojson }}, "acceptedAnswer": {"@type": "Answer", "text": {{ a | tojson }}}}{% if not loop.last %},{% endif %}{% endfor %}
+    ]
+}
+</script>
 {% endblock %}
 
 {% block content %}
 <section class="ak-page-hero">
-    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices2.jpg') }}');" aria-hidden="true"></div>
+    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices2.webp') }}');" aria-hidden="true"></div>
     <div class="ak-container">
         <span class="ak-eyebrow">About us</span>
         <h1>Food that <em>comforts the soul</em></h1>
         <p>The story of Akka, her village recipes, and the Segambut kitchen that has fed Kuala Lumpur since 1975.</p>
+        <div class="ak-page-hero__status"><span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span><span data-open-status></span></div>
     </div>
 </section>
 
@@ -107,7 +140,7 @@
                 <p>We are famous for our <strong>authentic South Indian cuisine</strong>, crafted using time-honoured techniques and the freshest ingredients. Our curries, dosai, and beverages showcase the true flavours of Tamil Nadu.</p>
             </div>
             <div class="about-story__media" data-reveal style="--d:1">
-                <img src="{{ url_for('static', filename='images/web/bananaLeaf.jpg') }}" alt="Traditional banana leaf meal at Akka Curry House" loading="lazy" width="800" height="1000" />
+                <img src="{{ url_for('static', filename='images/web/bananaLeaf.webp') }}" alt="Traditional banana leaf meal at Akka Curry House" loading="lazy" width="800" height="1000" />
                 <div class="about-story__chip">
                     <i class="fas fa-seedling"></i>
                     <div>
@@ -184,7 +217,26 @@
             </div>
         </section>
 
-</div>
+        <div class="about-reviews">
+            {% include "_reviews.html" %}
+        </div>
+
+        <!-- FAQ -->
+        <section class="about-faq" aria-labelledby="faq-title">
+            <div class="ak-center" data-reveal>
+                <span class="ak-eyebrow">Good to know</span>
+                <h2 class="ak-h2" id="faq-title">Frequently asked <em>questions</em></h2>
+            </div>
+            <div class="about-faq__list">
+                {% for q, a in faqs %}
+                <details data-reveal{% if loop.first %} open{% endif %}>
+                    <summary>{{ q }}</summary>
+                    <p>{{ a }}</p>
+                </details>
+                {% endfor %}
+            </div>
+        </section>
+
     </div>
 </div>
 {% endblock %}

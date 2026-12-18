@@ -1,0 +1,20 @@
+{# Google reviews call-to-action. Links come from SITE_LINKS in app.py. #}
+{% if google_reviews_url %}
+<section class="ak-reviews" aria-labelledby="reviews-title" data-reveal>
+    <div class="ak-reviews__icon" aria-hidden="true"><i class="fas fa-comment-dots"></i></div>
+    <div class="ak-reviews__text">
+        <h2 id="reviews-title">Eaten with us? <em>Tell others.</em></h2>
+        <p>See what diners say about us on Google, and share your own experience. Your review helps other families find Akka's cooking.</p>
+    </div>
+    <div class="ak-btn-row ak-btn-row--stack">
+        <a href="{{ google_reviews_url }}" class="ak-btn ak-btn--primary" target="_blank" rel="noopener">
+            <i class="fab fa-google"></i> Read our Google reviews
+        </a>
+        {% if google_write_review_url %}
+        <a href="{{ google_write_review_url }}" class="ak-btn ak-btn--outline" target="_blank" rel="noopener">
+            <i class="fas fa-pen"></i> Leave a review
+        </a>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
