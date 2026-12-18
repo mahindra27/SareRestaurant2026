@@ -230,7 +230,7 @@
                     </a>
                 </div>
                 <div class="home-hero__meta">
-                    {% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}
+                    {% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}{% if b.main %} (main){% endif %}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}
                 </div>
             </div>
 

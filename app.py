@@ -24,6 +24,8 @@ BRANCHES = [
     {
         'id': 'segambut',
         'name': 'Segambut',
+        'main': True,
+        'label': 'Main branch',
         'street': 'Jalan Batu Estate, Kawasan Perusahaan Segambut',
         'postcode': '51200',
         'city': 'Kuala Lumpur',
@@ -38,6 +40,8 @@ BRANCHES = [
     {
         'id': 'jalan-ipoh',
         'name': 'Jalan Ipoh',
+        'main': False,
+        'label': 'Branch',
         'street': 'B-03-13A, Viva Residence, Off Jalan Suppiah Pillay, Jalan Ipoh',
         'postcode': '51200',
         'city': 'Kuala Lumpur',

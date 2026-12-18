@@ -337,7 +337,7 @@
             "hasMenu": "{{ url_for('menu', _external=True) }}",
             {% if b.phone_e164 %}"telephone": "{{ b.phone_e164 }}",{% endif %}
             "servesCuisine": ["South Indian", "Malaysian Indian"],
-            {% if loop.first %}"foundingDate": "1975",{% endif %}
+            {% if b.main %}"foundingDate": "1975",{% else %}"parentOrganization": {"@id": "{{ url_for('index', _external=True) }}#{{ branches[0].id }}"},{% endif %}
             "currenciesAccepted": "MYR",
             "paymentAccepted": "Cash, DuitNow QR",
             {% if same_as %}"sameAs": {{ same_as | tojson }},{% endif %}
@@ -423,7 +423,7 @@
         <a href="{{ phone_link }}" class="ak-btn ak-btn--ghost"><i class="fas fa-phone"></i> Call {{ phone_display }}</a>
         {% for b in branches %}
         <div class="ak-mobile-menu__meta">
-            <div><strong style="color:#fff">{{ b.name }}</strong> &nbsp;<span data-open-status="{{ b.id }}"></span></div>
+            <div><strong style="color:#fff">{{ b.name }}</strong>{% if b.main %} <small style="color:var(--ak-turmeric);font-weight:700">MAIN BRANCH</small>{% endif %} &nbsp;<span data-open-status="{{ b.id }}"></span></div>
             <div><i class="far fa-clock" style="margin-right:.5rem"></i>{{ b.hours_text }}</div>
             <div><a href="{{ b.directions_url }}" target="_blank" rel="noopener" style="color:inherit"><i class="fas fa-location-dot" style="margin-right:.5rem"></i>{{ b.address }}</a></div>
         </div>
@@ -456,7 +456,7 @@
 
                 {% for b in branches %}
                 <div>
-                    <h3>{{ b.name }} branch</h3>
+                    <h3>{{ b.name }}{% if b.main %} &middot; Main branch{% else %} branch{% endif %}</h3>
                     <p>{{ b.address }}</p>
                     <p><strong style="color:#fff;">{{ b.hours_text }}</strong><br><span data-open-status="{{ b.id }}"></span></p>
                     {% if b.phone_display %}<p><a href="tel:{{ b.phone_e164 }}"><i class="fas fa-phone" style="margin-right:.5rem"></i>{{ b.phone_display }}</a></p>{% endif %}

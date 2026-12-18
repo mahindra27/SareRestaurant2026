@@ -95,7 +95,7 @@
         <span class="ak-eyebrow">Gallery</span>
         <h1>A feast for <em>the eyes</em></h1>
         <p>Explore the rich flavours and vibrant colours of our authentic South Indian dishes. Tap any photo to view it full screen.</p>
-        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
+        <div class="ak-page-hero__status">{% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}{% if b.main %} (main){% endif %}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}</div>
     </div>
 </section>
 
