@@ -3,6 +3,7 @@ from flask_talisman import Talisman
 import secrets
 import os
 from datetime import datetime
+from urllib.parse import quote_plus
 
 app = Flask(__name__)
 
@@ -18,10 +19,50 @@ SITE_LINKS = {
 }
 
 
-# Make current year and business links available to all templates
+# Branches. Hours are 24h "HH:MM"; closed_days uses 0 = Sunday ... 6 = Saturday.
+BRANCHES = [
+    {
+        'id': 'segambut',
+        'name': 'Segambut',
+        'street': 'Jalan Batu Estate, Kawasan Perusahaan Segambut',
+        'postcode': '51200',
+        'city': 'Kuala Lumpur',
+        'hours_text': 'Daily, 7:00 AM to 4:00 PM',
+        'opens': '07:00',
+        'closes': '16:00',
+        'closed_days': [],
+        'phone_display': '+60 16-636 3775',
+        'phone_e164': '+60166363775',
+        'maps_query': 'Segambut Akka Curry House, Jalan Batu Estate, Kawasan Perusahaan Segambut, 51200 Kuala Lumpur',
+    },
+    {
+        'id': 'jalan-ipoh',
+        'name': 'Jalan Ipoh',
+        'street': 'B-03-13A, Viva Residence, Off Jalan Suppiah Pillay, Jalan Ipoh',
+        'postcode': '51200',
+        'city': 'Kuala Lumpur',
+        'hours_text': 'Wednesday to Monday, 7:00 AM to 9:30 PM (closed Tuesday)',
+        'opens': '07:00',
+        'closes': '21:30',
+        'closed_days': [2],
+        'phone_display': '+60 16-636 3775',
+        'phone_e164': '+60166363775',
+        'maps_query': 'Viva Residence, Jalan Ipoh, 51200 Kuala Lumpur',
+    },
+]
+WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+for _b in BRANCHES:
+    _b['open_days'] = [day for i, day in enumerate(WEEK) if i not in _b['closed_days']]
+    _b['address'] = f"{_b['street']}, {_b['postcode']} {_b['city']}"
+    _b['directions_url'] = 'https://www.google.com/maps/dir/?api=1&destination=' + quote_plus(_b['maps_query'])
+    _b['map_embed_url'] = 'https://www.google.com/maps?q=' + quote_plus(_b['maps_query']) + '&output=embed'
+
+
+# Make current year, business links and branches available to all templates
 @app.context_processor
 def inject_globals():
-    return {'current_year': datetime.now().year, **SITE_LINKS}
+    branch_hours = {b['id']: {'opens': b['opens'], 'closes': b['closes'], 'closed': b['closed_days']} for b in BRANCHES}
+    return {'current_year': datetime.now().year, 'branches': BRANCHES, 'branch_hours': branch_hours, **SITE_LINKS}
 
 # Security Configuration
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)

@@ -2,7 +2,7 @@
 {% set active_page = 'index' %}
 
 {% block title %}Home | Segambut Akka Curry House - Authentic South Indian Cuisine Since 1975{% endblock %}
-{% block description %}Authentic South Indian food in Segambut, Kuala Lumpur since 1975. Crispy thosai, idli, vadai and teh tarik, open daily 7 AM to 4 PM. Order on WhatsApp.{% endblock %}
+{% block description %}Authentic South Indian food in Segambut, Kuala Lumpur since 1975. Crispy thosai, idli, vadai and teh tarik, now also in Jalan Ipoh. Order on WhatsApp.{% endblock %}
 
 {% block head %}
 <link rel="preload" as="image" href="{{ url_for('static', filename='images/web/spices1.webp') }}" fetchpriority="high" />
@@ -230,8 +230,7 @@
                     </a>
                 </div>
                 <div class="home-hero__meta">
-                    <span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span>
-                    <span data-open-status></span>
+                    {% for b in branches %}<span><i class="fas fa-location-dot"></i>{{ b.name }}: <span data-open-status="{{ b.id }}"></span></span>{% endfor %}
                 </div>
             </div>
 
@@ -401,7 +400,7 @@
         <div class="home-cta__card" data-reveal>
             <span class="ak-eyebrow" style="color:var(--ak-turmeric);">Visit us today</span>
             <h2>Come hungry. <em>Leave happy.</em></h2>
-            <p>Open every day from 7 AM to 4 PM in Segambut. Drop by for breakfast or order ahead on WhatsApp.</p>
+            <p>Visit us in Segambut (daily, 7 AM to 4 PM) or at our Jalan Ipoh branch (7 AM to 9:30 PM, closed Tuesday). Drop by or order ahead on WhatsApp.</p>
             <div class="ak-btn-row ak-btn-row--stack">
                 <a href="{{ url_for('menu') }}" class="ak-btn ak-btn--primary"><i class="fas fa-utensils"></i> View menu</a>
                 <a href="https://wa.me/60166363775" class="ak-btn ak-btn--wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
