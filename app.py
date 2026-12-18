@@ -6,10 +6,22 @@ from datetime import datetime
 
 app = Flask(__name__)
 
-# Make current year available to all templates
+# Business links shared by every page. Leave a value empty ('') to hide it.
+SITE_LINKS = {
+    'tiktok_url': 'https://www.tiktok.com/@akka.curry.house4',
+    'facebook_url': '',
+    'instagram_url': '',
+    # Google Maps listing: used for "Read our Google reviews"
+    'google_reviews_url': 'https://www.google.com/maps/search/?api=1&query=Segambut+Akka+Curry+House+Kuala+Lumpur',
+    # Paste the "Write a review" link from Google Business Profile here to show that button
+    'google_write_review_url': '',
+}
+
+
+# Make current year and business links available to all templates
 @app.context_processor
-def inject_current_year():
-    return {'current_year': datetime.now().year}
+def inject_globals():
+    return {'current_year': datetime.now().year, **SITE_LINKS}
 
 # Security Configuration
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)

@@ -2,6 +2,7 @@
 {% set active_page = 'menu' %}
 
 {% block title %}Menu | Segambut Akka Curry House{% endblock %}
+{% block description %}The Segambut Akka Curry House menu: thosai, curries and drinks cooked fresh every morning from Akka's original recipes. Order on WhatsApp +60 16-636 3775.{% endblock %}
 
 {% block head %}
 <style>
@@ -133,11 +134,12 @@
 ] %}
 
 <section class="ak-page-hero">
-    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices1.jpg') }}');" aria-hidden="true"></div>
+    <div class="ak-page-hero__bg" style="background-image:url('{{ url_for('static', filename='images/web/spices1.webp') }}');" aria-hidden="true"></div>
     <div class="ak-container">
         <span class="ak-eyebrow">Since 1975</span>
         <h1>Our <em>Menu</em></h1>
         <p>Authentic South Indian favourites, cooked fresh every morning from Akka's original recipes.</p>
+        <div class="ak-page-hero__status"><span><i class="far fa-clock"></i>Daily 7 AM to 4 PM</span><span data-open-status></span></div>
     </div>
 </section>
 

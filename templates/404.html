@@ -1,6 +1,7 @@
 {% extends "layout.html" %}
 
 {% block title %}404 - Page Not Found | Segambut Akka Curry House{% endblock %}
+{% block robots %}<meta name="robots" content="noindex" />{% endblock %}
 
 {% block head %}
 <meta name="robots" content="noindex" />
@@ -13,7 +14,7 @@
     }
     .err::before {
         content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0.18;
-        background: url('{{ url_for('static', filename='images/web/spices1.jpg') }}') center/cover;
+        background: url('{{ url_for('static', filename='images/web/spices1.webp') }}') center/cover;
     }
     .err::after {
         content: ""; position: absolute; inset: 0; z-index: -1;
