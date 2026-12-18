@@ -45,9 +45,8 @@ BRANCHES = [
         'opens': '07:00',
         'closes': '21:30',
         'closed_days': [2],
-        # Leave empty until the owner confirms this branch's own number
-        'phone_display': '',
-        'phone_e164': '',
+        'phone_display': '+60 16-636 3775',
+        'phone_e164': '+60166363775',
         'maps_query': 'Viva Residence, Jalan Ipoh, 51200 Kuala Lumpur',
     },
 ]
