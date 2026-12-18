@@ -64,11 +64,11 @@ http://localhost:5000
 ```
 sara-restaurant/
 ├── app.py                 # Flask application & routes
+├── freeze.py              # Builds plain HTML into build/ for GitHub Pages
 ├── requirements.txt       # Python dependencies
-├── vercel.json           # Deployment configuration
 ├── .gitignore            # Git ignore rules
-├── api/
-│   └── index.py          # Vercel serverless function
+├── .github/workflows/
+│   └── pages.yml         # Builds and publishes to GitHub Pages
 ├── static/
 │   ├── css/
 │   │   ├── modern-styles.css   # Custom theme styles
@@ -105,8 +105,8 @@ sara-restaurant/
 - Font Awesome 6.5 (Icons)
 
 **Deployment:**
-- Vercel (Serverless)
-- GitHub (Version control)
+- GitHub Pages (static HTML built by Frozen-Flask)
+- GitHub Actions (automatic build on every push to `main`)
 
 ## 🎨 Design
 
@@ -142,24 +142,25 @@ sara-restaurant/
 
 ## 🚢 Deployment
 
-### Vercel (Recommended)
+The site is hosted on **GitHub Pages**. GitHub Pages only serves plain files,
+so `freeze.py` renders every Flask page to HTML in `build/`, and the workflow in
+`.github/workflows/pages.yml` publishes it on every push to `main`.
 
-1. Fork/clone this repository
-2. Import to Vercel
-3. Deploy automatically!
+One-time setup on GitHub:
+1. **Settings → Pages → Source:** GitHub Actions.
+2. **Settings → Secrets and variables → Actions → Variables:** add `SITE_URL`
+   with the full site address, e.g. `https://www.your-domain.com`.
+3. **Settings → Pages → Custom domain:** enter the domain, then tick *Enforce HTTPS*.
 
-```bash
-# Or use Vercel CLI
-npm i -g vercel
-vercel
+Build and check locally (PowerShell):
+
+```powershell
+py freeze.py
+py -m http.server 8000 --directory build
 ```
 
-### Traditional Hosting
-
-```bash
-# Production mode
-gunicorn app:app
-```
+Note: GitHub Pages cannot send custom HTTP headers, so the Flask-Talisman
+security headers only apply when running `py app.py` locally.
 
 ## 🤝 Contributing
 

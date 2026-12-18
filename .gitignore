@@ -52,3 +52,6 @@ Thumbs.db
 *.db
 *.sqlite
 *.sqlite3
+
+# Static build for GitHub Pages (made by freeze.py)
+build/
